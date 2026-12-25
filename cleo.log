@@ -1,0 +1,383 @@
+10/01/2026 23:32:19.667 
+10/01/2026 23:32:19.667 Log started.
+10/01/2026 23:32:19.667 CLEO v5.1.0
+10/01/2026 23:32:19.667 
+10/01/2026 23:32:19.667 Opening memory access...
+10/01/2026 23:32:19.667  Unprotecting memory region '.text': 0x00001000 (size: 0x00456000)
+10/01/2026 23:32:19.667  Unprotecting memory region '.rdata': 0x00458000 (size: 0x0004C000)
+10/01/2026 23:32:19.667  Unprotecting memory region '.text': 0x008B1000 (size: 0x0064A000)
+10/01/2026 23:32:19.667 
+10/01/2026 23:32:19.667 Started on game of version: SA 1.0 us
+10/01/2026 23:32:19.667 CLEO initialization: Phase 1
+10/01/2026 23:32:19.675 Opcodes database version 0.997 loaded from 'c:\games\gta - san andreas\cleo\.config\sa.json'
+10/01/2026 23:32:19.675 Injecting MenuStatusNotifier...
+10/01/2026 23:32:19.675 Replaced call at: 0x0057B9FD, original function was: 0x00728350
+10/01/2026 23:32:19.675 Injecting DmaFix...
+10/01/2026 23:32:19.675 Injecting CustomOpcodeSystem...
+10/01/2026 23:32:19.675 Injecting ScriptEngine: Phase 1
+10/01/2026 23:32:19.675 Replaced call at: 0x0046A21B, original function was: 0x00469F00
+10/01/2026 23:32:19.683 Replaced call at: 0x0058D552, original function was: 0x0058C080
+10/01/2026 23:32:19.683 Replaced call at: 0x0058FCE4, original function was: 0x0058C080
+10/01/2026 23:32:19.683 Replaced call at: 0x005D18F0
+10/01/2026 23:32:19.683 Replaced call at: 0x005D14D5
+10/01/2026 23:32:19.683 Replaced call at: 0x007487A8, original function was: 0x00745560
+10/01/2026 23:32:19.683 Replaced call at: 0x0053BDD7, original function was: 0x00468D50
+10/01/2026 23:32:19.683 Replaced call at: 0x005BA340, original function was: 0x00468D50
+10/01/2026 23:32:19.683 Replaced call at: 0x005D4FD7, original function was: 0x00468D50
+10/01/2026 23:32:19.683 Replaced call at: 0x00748E6B, original function was: 0x0053C900
+10/01/2026 23:32:19.683 Replaced call at: 0x0053C758, original function was: 0x0053C550
+10/01/2026 23:32:19.683 Replaced call at: 0x00748E04, original function was: 0x0053C550
+10/01/2026 23:32:19.683 Replaced call at: 0x00748E3E, original function was: 0x0053C550
+10/01/2026 23:32:19.683 
+10/01/2026 23:32:19.683 Initializing CLEO core opcodes...
+10/01/2026 23:32:19.683 Opcode [004E] registered
+10/01/2026 23:32:19.683 Opcode [0051] registered
+10/01/2026 23:32:19.683 Opcode [0417] registered
+10/01/2026 23:32:19.683 Opcode [0A92] registered
+10/01/2026 23:32:19.683 Opcode [0A93] registered
+10/01/2026 23:32:19.683 Opcode [0A94] registered
+10/01/2026 23:32:19.683 Opcode [0A95] registered
+10/01/2026 23:32:19.683 Opcode [0AA0] registered
+10/01/2026 23:32:19.683 Opcode [0AA1] registered
+10/01/2026 23:32:19.683 Opcode [0AA9] registered
+10/01/2026 23:32:19.683 Opcode [0AB1] registered
+10/01/2026 23:32:19.683 Opcode [0AB2] registered
+10/01/2026 23:32:19.683 Opcode [0AB3] registered
+10/01/2026 23:32:19.683 Opcode [0AB4] registered
+10/01/2026 23:32:19.683 Opcode [0DD5] registered
+10/01/2026 23:32:19.683 Opcode [2000] registered
+10/01/2026 23:32:19.683 Opcode [2002] registered
+10/01/2026 23:32:19.683 Opcode [2003] registered
+10/01/2026 23:32:19.683 
+10/01/2026 23:32:19.683 Listing CLEO plugins:
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.Audio.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.DebugUtils.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.FileSystemOperations.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.GameEntities.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.IniFiles.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.Input.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.Math.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.MemoryOperations.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\cleo_plugins\SA.Text.cleo
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\FileSystemOperations.cleo - skipped, blacklisted in config.ini
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\IniFiles.cleo - skipped, blacklisted in config.ini
+10/01/2026 23:32:19.683  c:\games\gta - san andreas\cleo\IntOperations.cleo - skipped, blacklisted in config.ini
+10/01/2026 23:32:19.683 
+10/01/2026 23:32:19.683 Loading plugin 'cleo\cleo_plugins\SA.Text.cleo'
+10/01/2026 23:32:19.683 Opcode [0ACA] registered
+10/01/2026 23:32:19.683 Opcode [0ACB] registered
+10/01/2026 23:32:19.683 Opcode [0ACC] registered
+10/01/2026 23:32:19.683 Opcode [0ACD] registered
+10/01/2026 23:32:19.683 Opcode [0ACE] registered
+10/01/2026 23:32:19.683 Opcode [0ACF] registered
+10/01/2026 23:32:19.683 Opcode [0AD0] registered
+10/01/2026 23:32:19.683 Opcode [0AD1] registered
+10/01/2026 23:32:19.683 Opcode [0AD3] registered
+10/01/2026 23:32:19.683 Opcode [0AD4] registered
+10/01/2026 23:32:19.683 Opcode [0ADB] registered
+10/01/2026 23:32:19.683 Opcode [0ADE] registered
+10/01/2026 23:32:19.683 Opcode [0ADF] registered
+10/01/2026 23:32:19.683 Opcode [0AE0] registered
+10/01/2026 23:32:19.683 Opcode [0AED] registered
+10/01/2026 23:32:19.683 Opcode [2600] registered
+10/01/2026 23:32:19.683 Opcode [2601] registered
+10/01/2026 23:32:19.683 Opcode [2602] registered
+10/01/2026 23:32:19.683 Opcode [2603] registered
+10/01/2026 23:32:19.683 Opcode [2604] registered
+10/01/2026 23:32:19.683 Opcode [2605] registered
+10/01/2026 23:32:19.683 Opcode [2606] registered
+10/01/2026 23:32:19.683 Opcode [2607] registered
+10/01/2026 23:32:19.683 Opcode [2608] registered
+10/01/2026 23:32:19.683 Opcode [2609] registered
+10/01/2026 23:32:19.683 
+10/01/2026 23:32:19.683 Loading plugin 'cleo\cleo_plugins\SA.MemoryOperations.cleo'
+10/01/2026 23:32:19.683 Opcode [0459] registered
+10/01/2026 23:32:19.683 Opcode [0A8C] registered
+10/01/2026 23:32:19.683 Opcode [0A8D] registered
+10/01/2026 23:32:19.683 Opcode [0A96] registered
+10/01/2026 23:32:19.683 Opcode [0A97] registered
+10/01/2026 23:32:19.683 Opcode [0A98] registered
+10/01/2026 23:32:19.683 Opcode [0A9F] registered
+10/01/2026 23:32:19.683 Opcode [0AA2] registered
+10/01/2026 23:32:19.683 Opcode [0AA3] registered
+10/01/2026 23:32:19.683 Opcode [0AA4] registered
+10/01/2026 23:32:19.683 Opcode [0AA5] registered
+10/01/2026 23:32:19.683 Opcode [0AA6] registered
+10/01/2026 23:32:19.683 Opcode [0AA7] registered
+10/01/2026 23:32:19.683 Opcode [0AA8] registered
+10/01/2026 23:32:19.683 Opcode [0AAA] registered
+10/01/2026 23:32:19.683 Opcode [0ABA] registered
+10/01/2026 23:32:19.683 Opcode [0AC6] registered
+10/01/2026 23:32:19.683 Opcode [0AC7] registered
+10/01/2026 23:32:19.683 Opcode [0AC8] registered
+10/01/2026 23:32:19.683 Opcode [0AC9] registered
+10/01/2026 23:32:19.683 Opcode [0AE9] registered
+10/01/2026 23:32:19.683 Opcode [0AEA] registered
+10/01/2026 23:32:19.683 Opcode [0AEB] registered
+10/01/2026 23:32:19.683 Opcode [0AEC] registered
+10/01/2026 23:32:19.683 Opcode [2400] registered
+10/01/2026 23:32:19.683 Opcode [2401] registered
+10/01/2026 23:32:19.683 Opcode [2402] registered
+10/01/2026 23:32:19.683 Opcode [2403] registered
+10/01/2026 23:32:19.683 Opcode [2404] registered
+10/01/2026 23:32:19.683 Opcode [2405] registered
+10/01/2026 23:32:19.683 Opcode [2406] registered
+10/01/2026 23:32:19.683 Opcode [2407] registered
+10/01/2026 23:32:19.683 Opcode [2408] registered
+10/01/2026 23:32:19.683 
+10/01/2026 23:32:19.683 Loading plugin 'cleo\cleo_plugins\SA.Math.cleo'
+10/01/2026 23:32:19.687 Opcode [0A8E] registered
+10/01/2026 23:32:19.687 Opcode [0A8F] registered
+10/01/2026 23:32:19.687 Opcode [0A90] registered
+10/01/2026 23:32:19.687 Opcode [0A91] registered
+10/01/2026 23:32:19.687 Opcode [0AEE] registered
+10/01/2026 23:32:19.687 Opcode [0AEF] registered
+10/01/2026 23:32:19.687 Opcode [0B10] registered
+10/01/2026 23:32:19.687 Opcode [0B11] registered
+10/01/2026 23:32:19.687 Opcode [0B12] registered
+10/01/2026 23:32:19.687 Opcode [0B13] registered
+10/01/2026 23:32:19.687 Opcode [0B14] registered
+10/01/2026 23:32:19.687 Opcode [0B15] registered
+10/01/2026 23:32:19.687 Opcode [0B16] registered
+10/01/2026 23:32:19.687 Opcode [0B17] registered
+10/01/2026 23:32:19.687 Opcode [0B18] registered
+10/01/2026 23:32:19.687 Opcode [0B19] registered
+10/01/2026 23:32:19.687 Opcode [0B1A] registered
+10/01/2026 23:32:19.687 Opcode [0B1B] registered
+10/01/2026 23:32:19.687 Opcode [0B1C] registered
+10/01/2026 23:32:19.687 Opcode [0B1D] registered
+10/01/2026 23:32:19.687 Opcode [0B1E] registered
+10/01/2026 23:32:19.687 Opcode [2700] registered
+10/01/2026 23:32:19.687 Opcode [2701] registered
+10/01/2026 23:32:19.687 Opcode [2702] registered
+10/01/2026 23:32:19.687 Opcode [2703] registered
+10/01/2026 23:32:19.687 Opcode [2704] registered
+10/01/2026 23:32:19.687 Opcode [2705] registered
+10/01/2026 23:32:19.687 Opcode [2706] registered
+10/01/2026 23:32:19.687 Opcode [2707] registered
+10/01/2026 23:32:19.687 Opcode [2708] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.Input.cleo'
+10/01/2026 23:32:19.687 Opcode [0AB0] registered
+10/01/2026 23:32:19.687 Opcode [0ADC] registered
+10/01/2026 23:32:19.687 Opcode [2080] registered
+10/01/2026 23:32:19.687 Opcode [2081] registered
+10/01/2026 23:32:19.687 Opcode [2082] registered
+10/01/2026 23:32:19.687 Opcode [2083] registered
+10/01/2026 23:32:19.687 Opcode [2084] registered
+10/01/2026 23:32:19.687 Opcode [2085] registered
+10/01/2026 23:32:19.687 Opcode [2086] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.IniFiles.cleo'
+10/01/2026 23:32:19.687 Opcode [0AF0] registered
+10/01/2026 23:32:19.687 Opcode [0AF1] registered
+10/01/2026 23:32:19.687 Opcode [0AF2] registered
+10/01/2026 23:32:19.687 Opcode [0AF3] registered
+10/01/2026 23:32:19.687 Opcode [0AF4] registered
+10/01/2026 23:32:19.687 Opcode [0AF5] registered
+10/01/2026 23:32:19.687 Opcode [2800] registered
+10/01/2026 23:32:19.687 Opcode [2801] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.GameEntities.cleo'
+10/01/2026 23:32:19.687 Opcode [0AB5] registered
+10/01/2026 23:32:19.687 Opcode [0AB6] registered
+10/01/2026 23:32:19.687 Opcode [0AB7] registered
+10/01/2026 23:32:19.687 Opcode [0AB8] registered
+10/01/2026 23:32:19.687 Opcode [0ABD] registered
+10/01/2026 23:32:19.687 Opcode [0ABE] registered
+10/01/2026 23:32:19.687 Opcode [0ABF] registered
+10/01/2026 23:32:19.687 Opcode [0AD2] registered
+10/01/2026 23:32:19.687 Opcode [0ADD] registered
+10/01/2026 23:32:19.687 Opcode [0AE1] registered
+10/01/2026 23:32:19.687 Opcode [0AE2] registered
+10/01/2026 23:32:19.687 Opcode [0AE3] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.FileSystemOperations.cleo'
+10/01/2026 23:32:19.687 Opcode [0A99] registered
+10/01/2026 23:32:19.687 Opcode [0A9A] registered
+10/01/2026 23:32:19.687 Opcode [0A9B] registered
+10/01/2026 23:32:19.687 Opcode [0A9C] registered
+10/01/2026 23:32:19.687 Opcode [0A9D] registered
+10/01/2026 23:32:19.687 Opcode [0A9E] registered
+10/01/2026 23:32:19.687 Opcode [0AAB] registered
+10/01/2026 23:32:19.687 Opcode [0AE4] registered
+10/01/2026 23:32:19.687 Opcode [0AE5] registered
+10/01/2026 23:32:19.687 Opcode [0AE6] registered
+10/01/2026 23:32:19.687 Opcode [0AE7] registered
+10/01/2026 23:32:19.687 Opcode [0AE8] registered
+10/01/2026 23:32:19.687 Opcode [0AD5] registered
+10/01/2026 23:32:19.687 Opcode [0AD6] registered
+10/01/2026 23:32:19.687 Opcode [0AD7] registered
+10/01/2026 23:32:19.687 Opcode [0AD8] registered
+10/01/2026 23:32:19.687 Opcode [0AD9] registered
+10/01/2026 23:32:19.687 Opcode [0ADA] registered
+10/01/2026 23:32:19.687 Opcode [0B00] registered
+10/01/2026 23:32:19.687 Opcode [0B01] registered
+10/01/2026 23:32:19.687 Opcode [0B02] registered
+10/01/2026 23:32:19.687 Opcode [0B03] registered
+10/01/2026 23:32:19.687 Opcode [0B04] registered
+10/01/2026 23:32:19.687 Opcode [0B05] registered
+10/01/2026 23:32:19.687 Opcode [2300] registered
+10/01/2026 23:32:19.687 Opcode [2301] registered
+10/01/2026 23:32:19.687 Opcode [2302] registered
+10/01/2026 23:32:19.687 Opcode [2303] registered
+10/01/2026 23:32:19.687 Opcode [2304] registered
+10/01/2026 23:32:19.687 Opcode [2305] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.DebugUtils.cleo'
+10/01/2026 23:32:19.687 Opcode [00C3] registered
+10/01/2026 23:32:19.687 Opcode [00C4] registered
+10/01/2026 23:32:19.687 Opcode [2100] registered
+10/01/2026 23:32:19.687 Opcode [2101] registered
+10/01/2026 23:32:19.687 Opcode [2102] registered
+10/01/2026 23:32:19.687 
+10/01/2026 23:32:19.687 Loading plugin 'cleo\cleo_plugins\SA.Audio.cleo'
+10/01/2026 23:32:19.694 Opcode [0AAC] registered
+10/01/2026 23:32:19.694 Opcode [0AAD] registered
+10/01/2026 23:32:19.694 Opcode [0AAE] registered
+10/01/2026 23:32:19.694 Opcode [0AAF] registered
+10/01/2026 23:32:19.694 Opcode [0AB9] registered
+10/01/2026 23:32:19.694 Opcode [0ABB] registered
+10/01/2026 23:32:19.694 Opcode [0ABC] registered
+10/01/2026 23:32:19.694 Opcode [0AC0] registered
+10/01/2026 23:32:19.694 Opcode [0AC1] registered
+10/01/2026 23:32:19.694 Opcode [0AC2] registered
+10/01/2026 23:32:19.694 Opcode [0AC3] registered
+10/01/2026 23:32:19.694 Opcode [0AC4] registered
+10/01/2026 23:32:19.694 Opcode [0AC5] registered
+10/01/2026 23:32:19.694 Opcode [2500] registered
+10/01/2026 23:32:19.694 Opcode [2501] registered
+10/01/2026 23:32:19.694 Opcode [2502] registered
+10/01/2026 23:32:19.694 Opcode [2503] registered
+10/01/2026 23:32:19.694 Opcode [2504] registered
+10/01/2026 23:32:19.694 Opcode [2505] registered
+10/01/2026 23:32:19.694 Opcode [2506] registered
+10/01/2026 23:32:19.694 Opcode [2507] registered
+10/01/2026 23:32:19.694 Opcode [2508] registered
+10/01/2026 23:32:19.694 Opcode [2509] registered
+10/01/2026 23:32:19.694 Opcode [250A] registered
+10/01/2026 23:32:19.694 Opcode [250B] registered
+10/01/2026 23:32:19.694 Opcode [250C] registered
+10/01/2026 23:32:19.694 
+10/01/2026 23:32:26.857 
+10/01/2026 23:32:26.857 CLEO initialization: Phase 2
+10/01/2026 23:32:26.857 Injecting ScriptEngine: Phase 2
+10/01/2026 23:32:26.857 Injecting function at: 0x00463D50
+10/01/2026 23:32:26.857 Replaced call at: 0x0053EBE4, original function was: 0x5C9CA000
+10/01/2026 23:32:26.857 Replaced call at: 0x0053E86C, original function was: 0x00532260
+10/01/2026 23:32:26.857 Replaced call at: 0x0053E981, original function was: 0x0053BEE0
+10/01/2026 23:32:26.857 
+10/01/2026 23:32:26.857 Loaded plugins summary:
+10/01/2026 23:32:26.857  CLEO.asi (451072 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.Text.cleo (308224 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.MemoryOperations.cleo (199168 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.Math.cleo (183296 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.Input.cleo (152064 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.IniFiles.cleo (173568 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.GameEntities.cleo (155136 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.FileSystemOperations.cleo (252928 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.DebugUtils.cleo (258560 bytes)
+10/01/2026 23:32:26.857  cleo\cleo_plugins\SA.Audio.cleo (225280 bytes)
+10/01/2026 23:32:26.857  III.VC.SA.LimitAdjuster.asi (375808 bytes)
+10/01/2026 23:32:26.857  modloader.asi (700928 bytes)
+10/01/2026 23:32:26.857  SALodLights.asi (212992 bytes)
+10/01/2026 23:32:26.857  SilentPatchSA.asi (394752 bytes)
+10/01/2026 23:32:26.857 
+10/01/2026 23:32:35.087 
+10/01/2026 23:32:35.087 Starting new game, save slot: -1
+10/01/2026 23:32:35.087 
+10/01/2026 23:32:35.087 Initializing SoundSystem...
+10/01/2026 23:32:35.087 BASS library version is 516 (required 516 or newer)
+10/01/2026 23:32:35.087 Listing audio devices:
+10/01/2026 23:32:35.087  0: No sound
+10/01/2026 23:32:35.087  1: Default
+10/01/2026 23:32:35.087  2: Headphones (High Definition Audio Device)
+10/01/2026 23:32:35.087  Default device index: 2
+10/01/2026 23:32:35.087 Selecting default audio device #2: Headphones (High Definition Audio Device)
+10/01/2026 23:32:35.100 SoundSystem initialized
+10/01/2026 23:32:35.100 Floating-point audio supported!
+10/01/2026 23:32:35.100 Audio hardware acceleration disabled (no EAX)
+10/01/2026 23:32:35.100 
+10/01/2026 23:32:35.101 Loading CLEO text files...
+10/01/2026 23:32:35.101  Added 258 new FXT entries from file 'c:\games\gta - san andreas\cleo\cleo_text\cheat.fxt'
+10/01/2026 23:32:35.101 
+10/01/2026 23:32:35.262 
+10/01/2026 23:32:35.262 Listing CLEO scripts:
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox2.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox3.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox4.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\60 FPS.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\cheats.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\memory2048.cs'
+10/01/2026 23:32:35.262  - 'c:\games\gta - san andreas\cleo\skin_c.cs'
+10/01/2026 23:32:35.262 Starting CLEO scripts...
+10/01/2026 23:32:35.262 
+10/01/2026 23:32:35.262 Loading custom script 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox.cs'...
+10/01/2026 23:32:35.263 Registering custom script named 'skybox.'
+10/01/2026 23:32:35.263 
+10/01/2026 23:32:35.263 Loading custom script 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox2.cs'...
+10/01/2026 23:32:35.263 Registering custom script named 'skybox2'
+10/01/2026 23:32:35.263 
+10/01/2026 23:32:35.263 Loading custom script 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox3.cs'...
+10/01/2026 23:32:35.263 Registering custom script named 'skybox3'
+10/01/2026 23:32:35.263 
+10/01/2026 23:32:35.263 Loading custom script 'c:\games\gta - san andreas\cleo\..\modloader\clouds realistic v2\copy to game folder (optional - timecyc)\cleo\skybox4.cs'...
+10/01/2026 23:32:35.264 Registering custom script named 'skybox4'
+10/01/2026 23:32:35.264 
+10/01/2026 23:32:35.264 Loading custom script 'c:\games\gta - san andreas\cleo\60 FPS.cs'...
+10/01/2026 23:32:35.264 Registering custom script named '60 FPS.'
+10/01/2026 23:32:35.264 
+10/01/2026 23:32:35.264 Loading custom script 'c:\games\gta - san andreas\cleo\cheats.cs'...
+10/01/2026 23:32:35.264 Registering custom script named 'cheats.'
+10/01/2026 23:32:35.264 
+10/01/2026 23:32:35.264 Loading custom script 'c:\games\gta - san andreas\cleo\memory2048.cs'...
+10/01/2026 23:32:35.265 Registering custom script named 'memory2'
+10/01/2026 23:32:35.265 
+10/01/2026 23:32:35.265 Loading custom script 'c:\games\gta - san andreas\cleo\skin_c.cs'...
+10/01/2026 23:32:35.265 Registering custom script named 'skin_c.'
+10/01/2026 23:32:36.547 
+10/01/2026 23:32:36.547 Unregistering custom script named 'memory2'
+10/01/2026 23:32:36.581 
+10/01/2026 23:32:36.581 Unregistering custom script named '60fps'
+10/01/2026 23:33:29.817 
+10/01/2026 23:33:29.817 Ending current game
+10/01/2026 23:33:29.817 Unloading scripts...
+10/01/2026 23:33:29.817 Stopping custom script named 'skin_c'
+10/01/2026 23:33:29.817 Stopping custom script named 'cheats'
+10/01/2026 23:33:29.817 Unregistering custom script named 'nebo'
+10/01/2026 23:33:29.817 Unregistering custom script named 'nebo'
+10/01/2026 23:33:29.817 Unregistering custom script named 'nebo'
+10/01/2026 23:33:29.817 Unregistering custom script named 'nebo'
+10/01/2026 23:33:29.817  Deleting inactive script named 'memory2'
+10/01/2026 23:33:29.817  Deleting inactive script named '60fps'
+10/01/2026 23:33:29.817  Deleting inactive script named 'nebo'
+10/01/2026 23:33:29.817  Deleting inactive script named 'nebo'
+10/01/2026 23:33:29.817  Deleting inactive script named 'nebo'
+10/01/2026 23:33:29.817  Deleting inactive script named 'nebo'
+10/01/2026 23:33:29.817 Cleaning up script data...
+10/01/2026 23:33:29.817 Cleaning up 0 allocated memory blocks...
+10/01/2026 23:33:29.817 Cleaning up 0 loaded libraries...
+10/01/2026 23:33:30.030 
+10/01/2026 23:33:30.030 Deleting FXTs...
+10/01/2026 23:33:30.031 
+10/01/2026 23:33:30.031 Finalizing SoundSystem...
+10/01/2026 23:33:30.031 SoundSystem finalized
+10/01/2026 23:33:30.047 
+10/01/2026 23:33:30.047 Unloading CLEO plugins:
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.Text.cleo' at 0x6A4B0000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.MemoryOperations.cleo' at 0x6C7C0000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.Math.cleo' at 0x6A400000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.Input.cleo' at 0x6A480000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.IniFiles.cleo' at 0x657F0000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.GameEntities.cleo' at 0x657C0000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.FileSystemOperations.cleo' at 0x65770000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.DebugUtils.cleo' at 0x60E10000
+10/01/2026 23:33:30.047  - Unloading 'cleo\cleo_plugins\SA.Audio.cleo' at 0x5CAD0000
+10/01/2026 23:33:30.047 CLEO plugins unloaded
+10/01/2026 23:33:30.048 
+10/01/2026 23:33:30.048 Custom Opcode System finalized:
+10/01/2026 23:33:30.048  Last opcode executed: 0001
+10/01/2026 23:33:30.048  Previous opcode executed: 0002
+10/01/2026 23:33:30.048 
+10/01/2026 23:33:30.048 Log finished.

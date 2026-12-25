@@ -1,0 +1,198 @@
+{$CLEO}        
+{$USE cleo+}
+// ---------------------------------------
+// Enex Tweaks (converted to SB syntax)
+// Original author: Junior_Djjr
+// Expanded by CatchyKetchup
+// ---------------------------------------
+0000: nop
+03A4: script_name 'ENEXTWK'
+wait 0
+wait 0
+
+int i2Floor
+int iAmmunEnexPtr
+int pEnexPool
+int pEnexArray
+int i
+int pEnex
+int pEnexEnd
+int iStrLen
+int TmpAddr
+float fX
+float fY
+float fZ
+float fDist
+string sAmmun = 'AMMUN4'
+if
+    i2Floor > 0
+then
+    sAmmun = 'AMMUN1'
+end
+
+// CEntryExitPool* at 0x96A7D8
+0A8D: pEnexPool = read_memory 0x96A7D8 size 4 virtual_protect 0
+
+// pool->m_pEntryExitArray (0x0)
+0A8D: pEnexArray = read_memory pEnexPool size 4 virtual_protect 0
+
+// pool->m_nEntryExits (0x8)
+0D4E: i = read_struct_offset pEnexPool offset 0x8 size 4
+
+// original script workaround (avoid crash)
+i -= 1
+
+// end pointer = array + count * sizeof(CEntryExit)
+// sizeof(CEntryExit) = 0x3C
+0A90: int_mul pEnexEnd = i * 0x3C
+pEnexEnd += pEnexArray
+
+pEnex = pEnexArray
+
+while pEnex < pEnexEnd
+    pEnex += 0x3C
+    
+    0D4C: iStrLen get_string_length pEnex
+    
+    if
+        iStrLen >= 6
+    then
+        // Ryder's double entrance fix
+        if
+            0E80: is_string_equal pEnex "RYDERS" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords       
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 2468.29 -1698.1 1012.51        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x18 size 4 value 1000.0
+            end
+            continue
+        end
+        
+        // Sweet's double entrance fix
+        if
+            0E80: is_string_equal pEnex "SWEETS" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords       
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 2524.01 -1679.53 1014.5        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x18 size 4 value 1000.0
+            end
+            continue
+        end
+        
+        // Studio double entrance fix
+        if
+            0E80: is_string_equal pEnex "STUDIO" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords       
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 1038.51 -3.86375 1000.09       
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x18 size 4 value 990.0
+            end
+            continue
+        end
+        
+        // Door fix for SF Police department
+        if
+            0E80: is_string_equal pEnex "POLICE2" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords       
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 246.376 107.546 1002.28        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x08 size 4 value 244.872
+            end
+            continue
+        end
+    
+        // Position fix for diner enex at East Beach
+        if
+            0E80: is_string_equal pEnex "DINER2" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords       
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 2863.23 -1439.44 10.0083        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x08 size 4 value 2858.817
+                0E28: write_struct_offset pEnex offset 0x0C size 4 value -1439.796
+                0E28: write_struct_offset pEnex offset 0x20 size 4 value 2864.543
+                0E28: write_struct_offset pEnex offset 0x24 size 4 value -1440.157
+                continue
+            end
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 459.351 -111.005 998.718        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x08 size 4 value 457.571
+                0E28: write_struct_offset pEnex offset 0x20 size 4 value 458.969
+                0E28: write_struct_offset pEnex offset 0x24 size 4 value -109.184
+            end
+            continue
+        end    
+    
+        // FDREST1 – Restaurant interior sky fix
+        if
+            0E80: is_string_equal pEnex "FDREST1" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 452.89 -18.1797 1000.18       
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x33 size 1 value 0
+            end        
+            continue
+        end
+                
+        // AIRPOR2 – Airport interior Z fix
+        if
+            0E80: is_string_equal pEnex "AIRPOR2" max_size 8 case_sensitive 1 ignore_charactere ""
+        then
+            gosub @GetEnexCoords        
+            050A: fDist = get_distance_between_coords_3d fX fY fZ -1861.68 58.8643 1054.2        
+            if
+                fDist < 10.0
+            then
+                0E28: write_struct_offset pEnex offset 0x18 size 4 value 1000.0
+            end        
+            continue
+        end
+        
+        // Ammu-Nation Z fix
+        if
+            0E80: is_string_equal pEnex sAmmun max_size 8 case_sensitive 1 ignore_charactere ''
+        then
+            gosub @GetEnexCoords        
+            050A: fDist = get_distance_between_coords_3d fX fY fZ 1368.35 -1279.06 12.55        
+            if
+                fDist < 10.0
+            jf continue
+            0E28: write_struct_offset pEnex offset 0x18 size 4 value 1.0
+            if
+                i2Floor > 0
+            jf continue
+            0A8C: write_memory iAmmunEnexPtr size 4 value pEnex virtual_protect 1
+            continue
+        end
+    end
+end
+
+0A93: terminate_this_custom_script
+
+
+:GetEnexCoords
+0EE2: read_struct_offset_multi pEnex offset 0x08 total 2 size 4 fX fY
+0D4E: fZ = read_struct_offset pEnex offset 0x18 size 4
+return
+
+
+0A93: terminate_this_custom_script

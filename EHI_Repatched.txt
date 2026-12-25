@@ -1,0 +1,2306 @@
+{$CLEO}        
+{$USE cleo+}        
+{$USE ini}
+0000: nop
+03A4: script_name 'EHIFIXD'
+
+const
+    A51_Gate_1 = 0@
+    A51_Gate_2 = 1@
+    A51_Gate_3 = 2@
+    A51_Gate_4 = 3@
+    LuxuryHouse = 4@
+    MD_Mansion = 5@
+    Required_Doherty_Missions = 6@
+    DG_Backdoor = 7@
+    DohertyEnex = 8@
+    DohertyWeapons = 9@
+    AP_Trailer = 10@
+    Toreno_House = 11@
+    NewSaveHouses = 12@    
+    AP_Icon = 13@
+    Toreno_Icon = 14@
+    Doherty_Icon = 15@
+    Garage_Icon = 16@   
+    Reset_Flag = 17@
+    Game_Saved = 18@
+    SaveSlot = 19@
+    iAmmunEnex = 20@
+    Gate = 21@
+    GF_House = 22@
+    FDC_Door = 23@
+    VGH_Wall_1 = 24@
+    VGH_Wall_2 = 25@
+    VGH_Wall_3 = 26@
+    Denise = 0
+    Katie = 1
+    Helena = 2
+    Michelle = 3
+    Millie = 4
+end
+
+0@ = 0
+
+if
+    0AA2: 31@ = load_dynamic_library "CLEO+.cleo"
+jf @ILoveMyGirlfriendJessica
+if
+    0AA4: 30@ = get_dynamic_library_procedure "GetCleoPlusVersion" library 31@
+then
+    0AA7: call_function_return 30@ num_params 0 pop 0 29@
+end
+0AA3: free_dynamic_library 31@
+if
+    29@ >= 0x1020000
+jf @ILoveMyGirlfriendJessica
+29@ = 0
+30@ = 0
+
+0@ = 1
+
+if
+    8AAB: not does_file_exist "cleo\EHI.cs"
+jf @ILoveMyGirlfriendJessica
+
+0@ = 2
+
+if
+    0AAB: does_file_exist "cleo\EHI.ini"
+jf @ILoveMyGirlfriendJessica
+
+0@ = 0
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "NewSaveHouses"
+if and
+    31@ > 0
+    0AAB: does_file_exist "cleo\NewSaveHouses.s"
+then
+    0A92: stream_custom_script "NewSaveHouses.s"
+    NewSaveHouses = 1
+end        
+    
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "GlazedOffice"
+if and
+    31@ > 0
+    0AAB: does_file_exist "cleo\GlazedOfficeLift.s"
+then
+    0A92: stream_custom_script "GlazedOfficeLift.s"
+else
+    07FB: switch_entry_exit 'E_OFFIC' access 0  // LS Glazed Office
+end
+
+if
+    0AAB: does_file_exist "cleo\DatingInteriors.s"
+then
+    0A92: stream_custom_script "DatingInteriors.s"
+end
+
+// Area69 Fence Gates
+0247: request_model 985
+0247: request_model 986
+038B: load_all_models_now
+0E01: create_object_no_save 985 at 139.075 1941.32 20.101 offset false ground false to A51_Gate_1
+0177: set_object_heading A51_Gate_1 0.0
+0E01: create_object_no_save 986 at 131.115 1941.32 20.101 offset false ground false to A51_Gate_2
+0177: set_object_heading A51_Gate_2 0.0
+0E01: create_object_no_save 985 at 285.641 1817.41 18.428 offset false ground false to A51_Gate_3
+0177: set_object_heading A51_Gate_3 270.0
+0E01: create_object_no_save 986 at 285.641 1825.37 18.428 offset false ground false to A51_Gate_4
+0177: set_object_heading A51_Gate_4 270.0
+0249: mark_model_as_no_longer_needed 985
+0249: mark_model_as_no_longer_needed 986
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "MarkersDrawDistX2"    // thanks vladvo
+if  
+    31@ > 0
+then
+    0A8C: write_memory 0x440F09 size 4 value 0x863E14 virtual_protect 0 //1600.0->80000.0
+    0A8C: write_memory 0x72507B size 4 value 0x8599D8 virtual_protect 0 //150.0->289.0
+end
+
+// EHI.ipl enex
+07FB: switch_entry_exit 'E_GF5' access 1     // Police Station   
+07FB: switch_entry_exit 'E_AIRP2' access 1   // Airports         
+07FB: switch_entry_exit 'E_BROTH' access 1   // Fanny Batter's Whore House, SF
+07FB: switch_entry_exit 'E_SAYON' access 1 
+07FB: switch_entry_exit 'E_BOGST' access 1 
+07FB: switch_entry_exit 'E_LVBAN' access 1 
+07FB: switch_entry_exit 'E_NBAN' access 1 
+07FB: switch_entry_exit 'E_EBAN' access 1
+
+// Enex from vanilla IPLs
+07FB: switch_entry_exit 'X7_11S' access 1       
+07FB: switch_entry_exit 'X7_11B' access 1       
+07FB: switch_entry_exit 'X7_11C' access 1       
+07FB: switch_entry_exit 'X7_11D' access 1       
+07FB: switch_entry_exit 'X711S2' access 1       
+07FB: switch_entry_exit 'X711S3' access 1
+
+07FB: switch_entry_exit 'BIKESCH' access 1   // Bike School
+07FB: switch_entry_exit 'SVLABIG' access 1   // Unused savehouse
+ 
+// Toreno Save house (SVLABIG)
+09B4: set_closest_entry_exit_flag -684.079 939.561 radius 5.0 bitmask 16384 flag 0
+
+// New Save house Mulholland (SVLABIG)
+09B4: set_closest_entry_exit_flag 1496.995 -687.892 radius 5.0 bitmask 16384 flag 0
+
+// New Save house Richman (SVLABIG)
+09B4: set_closest_entry_exit_flag 251.442 -1220.204 radius 5.0 bitmask 16384 flag 0
+
+// Four Dragon's Apartment (SVVGHO1)
+09B4: set_closest_entry_exit_flag 2019.891 988.393 radius 5.0 bitmask 16384 flag 0
+07FB: switch_entry_exit 'E_FDCA' access 0
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "LS_Lighthouse"
+0EF7: clamp_int 31@ min 0 max 1 store_to 31@
+07FB: switch_entry_exit 'E_LSLH' access 31@
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "LS_OperaHouse"
+0EF7: clamp_int 31@ min 0 max 1 store_to 31@
+07FB: switch_entry_exit 'E_OPERA' access 31@
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "SF_Hospital"
+0EF7: clamp_int 31@ min 0 max 1 store_to 31@
+07FB: switch_entry_exit 'E_SFHOS' access 31@       
+
+0AF0: DohertyEnex = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "DohertyEnex"
+
+DG_Backdoor = 11416 // Added DG door model ID. It gets disabled if anything below makes it not valid
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "RequirementsCheck"
+0EF7: clamp_int 31@ min 0 max 1 store_to 31@
+if
+    31@ == 1
+then
+    30@ = 0
+    26@v = "RepairGTA"
+    if
+        0AA2: 30@ = load_dynamic_library "RepairGTA.SA.asi"
+    jf @OnlyRawFeatures
+    0AA3: free_dynamic_library 30@
+    30@ = 0
+    26@v = "Mixsets"
+    if
+        8AA2: not 30@ = load_dynamic_library "MixSets.asi"
+    then
+        if
+            8AA2: not 30@ = load_dynamic_library "$fastman92limitAdjuster.asi"
+        then
+            if
+                0AA2: 30@ = load_dynamic_library "SimpleLimitAdjuster_Enex.asi"
+            jf @OnlyRawFeatures
+        end
+    end
+    0AA3: free_dynamic_library 30@
+end
+
+26@v = " "
+26@ = 0
+27@ = 0
+28@ = 0
+29@ = 0
+30@ = 0
+
+// Check if Main.scm and Savegame is compatible
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "OnlyRawFeatures"
+if
+    31@ > -1
+then
+    0EF7: clamp_int 31@ min 0 max 1 store_to 31@
+    if
+        31@ == 0
+    jf @OnlyRawFeatures
+    31@ = 1
+    if
+        &3 == 43808 // Global var space in vanilla main.scm
+    jf @OnlyRawFeatures
+    if and
+        $INTRO_TOTAL_PASSED_MISSIONS >= 0
+        $SWEET_TOTAL_PASSED_MISSIONS >= 0
+        $RYDER_TOTAL_PASSED_MISSIONS >= 0
+        $OG_LOC_TOTAL_PASSED_MISSIONS >= 0
+        $CRASH_LS_TOTAL_PASSED_MISSIONS >= 0
+        $LS_FINAL_TOTAL_PASSED_MISSIONS >= 0
+        $CATALINA_TOTAL_PASSED_MISSIONS >= 0
+        $GARAGE_TOTAL_PASSED_MISSIONS >= 0
+    jf @OnlyRawFeatures
+    if and
+        $INTRO_TOTAL_PASSED_MISSIONS <= 30
+        $SWEET_TOTAL_PASSED_MISSIONS <= 30
+        $RYDER_TOTAL_PASSED_MISSIONS <= 30
+        $OG_LOC_TOTAL_PASSED_MISSIONS <= 30
+        $CRASH_LS_TOTAL_PASSED_MISSIONS <= 30
+        $LS_FINAL_TOTAL_PASSED_MISSIONS <= 30
+        $CATALINA_TOTAL_PASSED_MISSIONS <= 30
+        $GARAGE_TOTAL_PASSED_MISSIONS <= 30
+    jf @OnlyRawFeatures
+    if and
+        $WUZIMU_TOTAL_PASSED_MISSIONS >= 0
+        $SYNDICATE_TOTAL_PASSED_MISSIONS >= 0
+        $TORENO_TOTAL_PASSED_MISSIONS >= 0
+        $CASINO_TOTAL_PASSED_MISSIONS >= 0
+        $HEIST_TOTAL_PASSED_MISSIONS >= 0
+        $MANSION_TOTAL_PASSED_MISSIONS >= 0
+        $GROVE_TOTAL_PASSED_MISSIONS >= 0
+        $RIOT_TOTAL_PASSED_MISSIONS >= 0
+    jf @OnlyRawFeatures
+    if and
+        $WUZIMU_TOTAL_PASSED_MISSIONS <= 30
+        $SYNDICATE_TOTAL_PASSED_MISSIONS <= 30
+        $TORENO_TOTAL_PASSED_MISSIONS <= 30
+        $CASINO_TOTAL_PASSED_MISSIONS <= 30
+        $HEIST_TOTAL_PASSED_MISSIONS <= 30
+        $MANSION_TOTAL_PASSED_MISSIONS <= 30
+        $GROVE_TOTAL_PASSED_MISSIONS <= 30
+        $RIOT_TOTAL_PASSED_MISSIONS <= 30
+    jf @OnlyRawFeatures
+    if and
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[0] >= -100000
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[1] >= -100000 
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[2] >= -100000 
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[4] >= -100000
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[0] <= 100000
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[1] <= 100000 
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[2] <= 100000 
+        $GIRL_DESIRED_PROGRESS_TO_INVITE[4] <= 100000
+    jf @OnlyRawFeatures
+    if and
+        $807 >= -2
+        $808 >= -2
+        $809 >= -2
+        $810 >= -2
+        $807 <= 222222222   // My game crashed if doing something with >= 230000000
+        $808 <= 222222222
+        $809 <= 222222222
+        $810 <= 222222222
+    jf @OnlyRawFeatures
+    if and
+        $811 >= -2
+        $812 >= -2
+        $813 >= -2
+        $814 >= -2
+        $811 <= 222222222
+        $812 <= 222222222
+        $813 <= 222222222
+        $814 <= 222222222
+    jf @OnlyRawFeatures
+    if and
+        $2873 >= -2
+        $2874 >= -2
+        $2875 >= -2
+        $2876 >= -2
+        $2873 <= 222222222
+        $2874 <= 222222222
+        $2875 <= 222222222
+        $2876 <= 222222222
+    jf @OnlyRawFeatures
+    if and
+        $2662 >= -2
+        $2663 >= -2
+        $2664 >= -2
+        $5290 >= -2
+        $2662 <= 222222222
+        $2663 <= 222222222
+        $2664 <= 222222222
+        $5290 <= 222222222
+    jf @OnlyRawFeatures
+    if and
+        $2670 >= -2  
+        $OBJECT_M_A51_BLASTDOORR >= -2
+        $OBJECT_M_A51_BLASTDOORL >= -2
+        $OBJECT_M_A51_VENTCOVERB >= -2
+        $2670 <= 222222222
+        $OBJECT_M_A51_BLASTDOORR <= 222222222
+        $OBJECT_M_A51_BLASTDOORL <= 222222222
+        $OBJECT_M_A51_VENTCOVERB <= 222222222
+    jf @OnlyRawFeatures  
+    if and
+        $X_SF_GARAGE >= -100000.0
+        $Y_SF_GARAGE >= -100000.0 
+        $Z_SF_GARAGE >= -100000.0
+        $X_SF_GARAGE <= 100000.0
+        $Y_SF_GARAGE <= 100000.0 
+        $Z_SF_GARAGE <= 100000.0
+    jf @OnlyRawFeatures
+    if and
+        $X_THE_FOUR_DRAGONS_CASINO >= -100000.0
+        $Y_THE_FOUR_DRAGONS_CASINO >= -100000.0 
+        $Z_THE_FOUR_DRAGONS_CASINO >= -100000.0
+        $X_THE_FOUR_DRAGONS_CASINO <= 100000.0
+        $Y_THE_FOUR_DRAGONS_CASINO <= 100000.0 
+        $Z_THE_FOUR_DRAGONS_CASINO <= 100000.0
+    jf @OnlyRawFeatures
+    if and
+        $X_ROYAL_CASINO >= -100000.0
+        $Y_ROYAL_CASINO >= -100000.0 
+        $Z_ROYAL_CASINO >= -100000.0
+        $X_ROYAL_CASINO <= 100000.0
+        $Y_ROYAL_CASINO <= 100000.0 
+        $Z_ROYAL_CASINO <= 100000.0
+    jf @OnlyRawFeatures
+    if and
+        $436 >= -2
+        $582 >= -2
+        $MARKER_TRIADS_SF_GARAGE >= -2
+        $MARKER_SWEET_HOUSE >= -2
+        $436 <= 222222222
+        $582 <= 222222222
+        $MARKER_TRIADS_SF_GARAGE <= 222222222
+        $MARKER_SWEET_HOUSE <= 222222222
+    jf @OnlyRawFeatures
+    if and
+        $1730 >= -2
+        $1732 >= -2
+        $1733 >= -2
+        $1730 <= 222222222
+        $1732 <= 222222222
+        $1733 <= 222222222
+        $TOTAL_AVAILABLE_SAVE_PICKUPS >= -2
+        $TOTAL_AVAILABLE_SAVE_PICKUPS <= 1000
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[13] >= -100000.0  
+        $SAVE_PICKUPS_Y[13] >= -100000.0 
+        $SAVE_PICKUPS_Z[13] >= -100000.0
+        $SAVE_POINTS_X[13] >= -100000.0
+        $SAVE_POINTS_Y[13] >= -100000.0  
+        $SAVE_POINTS_Z[13] >= -100000.0
+        $SAVE_POINTS_ANGLE[13] >= -360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[13] <= 100000.0  
+        $SAVE_PICKUPS_Y[13] <= 100000.0 
+        $SAVE_PICKUPS_Z[13] <= 100000.0
+        $SAVE_POINTS_X[13] <= 100000.0
+        $SAVE_POINTS_Y[13] <= 100000.0  
+        $SAVE_POINTS_Z[13] <= 100000.0
+        $SAVE_POINTS_ANGLE[13] <= 360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[15] >= -100000.0  
+        $SAVE_PICKUPS_Y[15] >= -100000.0 
+        $SAVE_PICKUPS_Z[15] >= -100000.0
+        $SAVE_POINTS_X[15] >= -100000.0
+        $SAVE_POINTS_Y[15] >= -100000.0  
+        $SAVE_POINTS_Z[15] >= -100000.0
+        $SAVE_POINTS_ANGLE[15] >= -360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[15] <= 100000.0  
+        $SAVE_PICKUPS_Y[15] <= 100000.0 
+        $SAVE_PICKUPS_Z[15] <= 100000.0
+        $SAVE_POINTS_X[15] <= 100000.0
+        $SAVE_POINTS_Y[15] <= 100000.0  
+        $SAVE_POINTS_Z[15] <= 100000.0
+        $SAVE_POINTS_ANGLE[15] <= 360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[16] >= -100000.0  
+        $SAVE_PICKUPS_Y[16] >= -100000.0 
+        $SAVE_PICKUPS_Z[16] >= -100000.0
+        $SAVE_POINTS_X[16] >= -100000.0
+        $SAVE_POINTS_Y[16] >= -100000.0  
+        $SAVE_POINTS_Z[16] >= -100000.0
+        $SAVE_POINTS_ANGLE[16] >= -360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[16] <= 100000.0  
+        $SAVE_PICKUPS_Y[16] <= 100000.0 
+        $SAVE_PICKUPS_Z[16] <= 100000.0
+        $SAVE_POINTS_X[16] <= 100000.0
+        $SAVE_POINTS_Y[16] <= 100000.0  
+        $SAVE_POINTS_Z[16] <= 100000.0
+        $SAVE_POINTS_ANGLE[16] <= 360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[17] >= -100000.0  
+        $SAVE_PICKUPS_Y[17] >= -100000.0 
+        $SAVE_PICKUPS_Z[17] >= -100000.0
+        $SAVE_POINTS_X[17] >= -100000.0
+        $SAVE_POINTS_Y[17] >= -100000.0  
+        $SAVE_POINTS_Z[17] >= -100000.0
+        $SAVE_POINTS_ANGLE[17] >= -360.0
+    jf @OnlyRawFeatures
+    if and
+        $SAVE_PICKUPS_X[17] <= 100000.0  
+        $SAVE_PICKUPS_Y[17] <= 100000.0 
+        $SAVE_PICKUPS_Z[17] <= 100000.0
+        $SAVE_POINTS_X[17] <= 100000.0
+        $SAVE_POINTS_Y[17] <= 100000.0  
+        $SAVE_POINTS_Z[17] <= 100000.0
+        $SAVE_POINTS_ANGLE[17] <= 360.0
+    jf @OnlyRawFeatures
+end
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "2FloorAmmunation"
+0AC7: get_var_pointer 30@ = var iAmmunEnex
+if
+    0AAB: does_file_exist "cleo\EHI_Enex_Tweaks.s"
+then
+    0A92: stream_custom_script "EHI_Enex_Tweaks.s" 31@ 30@
+end
+
+0ED1: set_script_event_save_confirmation 1 label @RestoreBeforeSave var_slot SaveSlot    // Restores global vars and pickups when saving
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "DohertyBackdoor"
+if
+    31@ > 0
+then
+    DG_Backdoor = 11359 // Vanilla DG backdoor model ID. It gets disabled later and the game will use the movable door instead.   
+end
+
+0AF0: LuxuryHouse = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "LS_LuxuryHouses"
+0EF7: clamp_int LuxuryHouse min 0 max 1 store_to LuxuryHouse
+0AF0: MD_Mansion = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "MaddDoggMansion"
+0EF7: clamp_int MD_Mansion min 0 max 1 store_to MD_Mansion
+
+0AF0: AP_Trailer = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "AngelPineTrailer"
+0AF0: Toreno_House = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "TorenoSafeHouse"
+0AF0: DohertyWeapons = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "DohertyWeapons"
+
+Required_Doherty_Missions = 100
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "DohertyTuning"
+if
+    31@ > 0
+then
+    if
+        31@ == 1
+    then
+        Required_Doherty_Missions = -1
+    else
+        if
+            31@ == 2
+        then
+            Required_Doherty_Missions = 0
+        else
+            Required_Doherty_Missions = 3
+        end
+    end    
+end
+
+if or
+    DohertyEnex > 0
+    DohertyWeapons > 0
+    Required_Doherty_Missions < 100
+then
+    0A8D: 31@ = read_memory 0x96D325 size 2 virtual_protect 0    // Disables immobile garage camera in Doherty Garage
+    08BD: set_local_var_bit_const 31@ bit 13
+    0A8C: write_memory 0x96D325 size 2 value 31@ virtual_protect 0
+end
+
+31@ = 0
+gosub @SetInteriors
+
+31@ = 0
+0AF0: 31@ = read_int_from_ini_file "cleo\EHI.ini" section "Settings" key "FourDragonsFlat"
+if
+    31@ > 0
+then
+    // Start of a dynamic system that disables and enables door and enex if the player uses SVVGHO1 interior somewhere else than "inside Four Dragons"
+    0247: request_model 1491
+    038B: load_all_models_now
+    0E01: create_object_no_save 1491 at 2213.131 -1078.848 1049.484 offset false ground false to FDC_Door
+    0177: set_object_heading FDC_Door 0.0
+    0905: lock_door FDC_Door lock 1
+    0249: mark_model_as_no_longer_needed 1491    
+    if
+        $SAVE_PICKUPS_Z[17] == 0.1
+    then
+        07FB: switch_entry_exit 'E_FDCA' access 1
+        08BD: set_local_var_bit_const Gate bit 7
+    else        
+        0750: set_object_visible FDC_Door 0
+    end
+    
+    :ResetFourDragons
+    $X_THE_FOUR_DRAGONS_CASINO = 1959.104
+    $Y_THE_FOUR_DRAGONS_CASINO = 972.942    
+    $SAVE_PICKUPS_Z[17] = 0.1
+    gosub @FourDragonsSave 
+    gosub @WeaponPickupsLV
+end
+
+:ResetAfterSave
+Game_Saved = false
+
+if
+    DohertyWeapons > 0
+then
+    gosub @WeaponPickupsSF
+end
+ 
+// "Madd Dogg" mission marker position
+// I found that the marker position is too close to enex for casino floor interior. So, I moved it a bit.
+$X_ROYAL_CASINO = 2086.233
+$Y_ROYAL_CASINO = 1447.532 
+$Z_ROYAL_CASINO = 10.820 
+
+if
+    DohertyEnex > 0
+then
+    if
+        DohertyEnex < 3
+    then
+        // Doherty Garage mission marker
+        $Y_SF_GARAGE_3 = 144.2279
+        $Y_SF_GARAGE = 144.2279
+        gosub @DohertyMissionMarker
+    end    
+    if
+        DohertyEnex > 1
+    then
+        $SAVE_PICKUPS_X[15] = -2045.517
+        $SAVE_PICKUPS_Y[15] = 153.479
+        $SAVE_PICKUPS_Z[15] = 28.543
+        $SAVE_POINTS_X[15] = -2043.823
+        $SAVE_POINTS_Y[15] = 155.998
+        $SAVE_POINTS_Z[15] = 27.850
+        $SAVE_POINTS_ANGLE[15] = 320.0
+        gosub @DohertySavePickup
+    end
+end
+
+if
+    AP_Trailer > 1
+then
+    if
+        AP_Trailer > 2
+    then
+        // Trailer from LivelyTrailers Mod          
+        $SAVE_PICKUPS_X[13] = -2046.2428  
+        $SAVE_PICKUPS_Y[13] = -2518.7446 
+        $SAVE_PICKUPS_Z[13] = 30.8703
+        $SAVE_POINTS_X[13] = -2044.6578
+        $SAVE_POINTS_Y[13] = -2520.0197  
+        $SAVE_POINTS_Z[13] = 30.0703 
+        $SAVE_POINTS_ANGLE[13] = 228.3602
+    else
+        // Angel Pine Lodge
+        $SAVE_PICKUPS_X[13] = 0.4068  
+        $SAVE_PICKUPS_Y[13] = 3.3331 
+        $SAVE_PICKUPS_Z[13] = 999.2297
+        $SAVE_POINTS_X[13] = -0.2521 
+        $SAVE_POINTS_Y[13] = 0.816  
+        $SAVE_POINTS_Z[13] = 998.4297 
+        $SAVE_POINTS_ANGLE[13] = 180.0
+    end
+    gosub @AngelPineSavePickup
+end
+
+if
+    Toreno_House > 0
+then       
+    if
+        Toreno_House > 1
+    then
+        if
+            NewSaveHouses == 1
+        then
+            $SAVE_PICKUPS_Z[16] = 0.1
+        else 
+            $SAVE_PICKUPS_X[16] = 2311.3455  
+            $SAVE_PICKUPS_Y[16] = -1140.8833  
+            $SAVE_PICKUPS_Z[16] = 1054.0
+            $SAVE_POINTS_X[16] = 2311.6223 
+            $SAVE_POINTS_Y[16] =  -1138.8073 
+            $SAVE_POINTS_Z[16] = 1053.5
+            $SAVE_POINTS_ANGLE[16] = 270.0
+        end      
+        gosub @TorenoSavePickup
+    end
+    
+    //Move the Toreno Ranch Weapons to the interior because they are too close to the enex.
+    if
+        09D1: does_pickup_exist $2873
+    then
+        0215: remove_pickup $2873
+        Pickup.Create($2873, 359, 15, 2316.0, -1148.4, 1050.0)
+    end
+    if
+        09D1: does_pickup_exist $2874
+    then
+        0215: remove_pickup $2874
+        Pickup.Create($2874, 360, 15, 2320.0, -1148.4, 1050.0)
+    end
+    if
+        09D1: does_pickup_exist $2875
+    then
+        0215: remove_pickup $2875
+        Pickup.Create($2875, 362, 15, 2328.8, -1148.4, 1050.0)
+    end
+    if
+        09D1: does_pickup_exist $2876
+    then
+        0215: remove_pickup $2876
+        Pickup.Create($2876, 361, 15, 2332.8, -1148.4, 1050.0)
+    end
+end
+
+if
+    iAmmunEnex > 0
+then
+    0E28: write_struct_offset iAmmunEnex offset 0x18 size 4 value 1.0
+end
+
+Reset_Flag = 0
+GF_House = 0
+
+//------------ Main 
+
+while true
+    wait 0
+    if and
+        0256: is_player_playing $PLAYER_CHAR
+        8EB7: not is_on_scripted_cutscene
+    jf continue
+    
+    if
+        Game_Saved == true
+    then
+        wait 0
+        if
+            03CA: does_object_exist FDC_Door
+        jf @ResetAfterSave
+        jump @ResetFourDragons
+    end
+    
+    if
+        DohertyWeapons > 0
+    then
+        if
+            0A2A: is_this_help_message_being_displayed 'FOTO100'
+        then
+            wait 0
+            gosub @WeaponPickupsSF
+            repeat
+                wait 0
+            until 8A2A: not is_this_help_message_being_displayed 'FOTO100'
+            continue
+        end
+    end
+    if
+        03CA: does_object_exist FDC_Door
+    then
+        if
+            0A2A: is_this_help_message_being_displayed 'LUCK100'
+        then
+            wait 0
+            gosub @WeaponPickupsLV
+            repeat
+                wait 0
+            until 8A2A: not is_this_help_message_being_displayed 'LUCK100'
+            continue
+        end
+    end
+     
+    if
+        0E1D: is_on_mission
+    then
+        if
+            Reset_Flag <> 2
+        jf @ResetAccess 
+        if
+            Reset_Flag <> 1
+        jf @CheckThisAlways   
+        Reset_Flag = 1
+    else
+        if
+            Reset_Flag == 1
+        then
+            :ResetAccess
+            wait 2000
+            Reset_Flag = 0
+            GF_House = 0
+            Gate = 0
+            31@ = 0
+            gosub @SetInteriors
+            continue
+        end 
+        if
+            Reset_Flag <> 2
+        jf @CheckThisAlways
+        Reset_Flag = 2
+    end
+
+//------------ Sweet's house 
+
+    if
+        $INTRO_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        if
+            875C: not does_blip_exist $MARKER_SWEET_HOUSE
+        then
+            07FB: switch_entry_exit 'E_SWEET' access 1
+        end
+    end
+    
+//------------ Ryder's house & Rusty Brown's Ring Donuts
+    
+    if
+        $INTRO_TOTAL_PASSED_MISSIONS >= 2
+    then
+        if
+            875C: not does_blip_exist $436
+        then
+            07FB: switch_entry_exit 'E_RYDER' access 1
+        end
+        if
+            8AAB: not does_file_exist "cleo\RBRD.cs"    // Rusty Brown's Ring Donuts Overhaul mod
+        then
+            07FB: switch_entry_exit 'FDDONUT' access 1
+        end  
+    end
+    
+//------------ B Dup's Apartment and Crack Den  
+  
+    if
+        $SWEET_TOTAL_PASSED_MISSIONS >= 2
+    then    
+        07FB: switch_entry_exit 'E_BDUP' access 1
+        07FB: switch_entry_exit 'LACRAK' access 1  // Crack Den
+    end
+    
+//------------ Colonel Fuhrberger's house 
+  
+    if
+        $RYDER_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'BURHOUS' access 1 
+    end
+    
+//------------ OG Loc's house 
+  
+    if
+        $OG_LOC_TOTAL_PASSED_MISSIONS >= 5 
+    then
+        07FB: switch_entry_exit 'E_OGLOC' access 1
+    end
+
+//------------ Vagos gang house
+
+    if
+        $CRASH_LS_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'GANG' access 1  // Vagos Gang House
+        if or
+            83CA: not does_object_exist VGH_Wall_1
+            83CA: not does_object_exist VGH_Wall_2
+            83CA: not does_object_exist VGH_Wall_3
+        then
+            0247: request_model 3064
+            0247: request_model 2950
+            0247: request_model 3063              
+            038B: load_all_models_now
+            if and
+                0248: has_model_loaded 3064
+                83CA: not does_object_exist VGH_Wall_1
+            then
+                0E01: create_object_no_save 3064 at 2338.119 -1181.924 1030.975 offset true ground true to VGH_Wall_1
+                0177: set_object_heading VGH_Wall_1 90.0
+            end
+            if and
+                0248: has_model_loaded 2950
+                83CA: not does_object_exist VGH_Wall_2
+            then
+                0E01: create_object_no_save 2950 at 2330.393 -1179.16 1030.55 offset true ground true to VGH_Wall_2
+            end
+            if and
+                0248: has_model_loaded 3063
+                83CA: not does_object_exist VGH_Wall_3
+            then
+                0E01: create_object_no_save 3063 at 2340.281 -1182.294 1026.977 offset true ground true to VGH_Wall_3
+                0177: set_object_heading VGH_Wall_3 90.0
+            end
+            0249: mark_model_as_no_longer_needed 3064
+            0249: mark_model_as_no_longer_needed 2950
+            0249: mark_model_as_no_longer_needed 3063
+        end
+    end
+
+//------------ 2 Floor AmmuNation 
+    
+    0AAA: 31@ = get_script_struct_named 'CRASH4'     // Doberman
+    
+    if or
+        31@ > 0
+        $SWEET_TOTAL_PASSED_MISSIONS >= 8 
+    then
+        07FB: switch_entry_exit 'AMMUN4' access 1  // 2 Floor AmmuNation
+    end
+    
+//------------ Jefferson Motel
+    
+    0AAA: 31@ = get_script_struct_named 'DRUGS4'     // Reuniting the Families
+        
+    if or
+        31@ > 0
+        $LS_FINAL_TOTAL_PASSED_MISSIONS >= 1
+    then
+        07FB: switch_entry_exit 'MOTEL1' access 1
+        if
+            $LS_FINAL_TOTAL_PASSED_MISSIONS >= 1
+        then
+            07FB: switch_entry_exit 'MOTEL3' access 1
+        end        
+    end
+    
+//------------ Lodge  
+
+    if
+        $LS_FINAL_TOTAL_PASSED_MISSIONS >= 2
+    then
+        07FB: switch_entry_exit 'E_RYDER' access 0
+        07FB: switch_entry_exit 'E_OGLOC' access 0       
+        if
+            AP_Trailer > 0
+        then
+            if
+                AP_Trailer > 2
+            then
+                if
+                    875C: not does_blip_exist AP_Icon
+                then
+                    0E2A: add_cleo_blip 35 position -2046.242 -2518.744 is_short 1 RGBA 255 255 255 255 store_to AP_Icon
+                end
+            else
+                07FB: switch_entry_exit 'E_CAMPI' access 1                
+                if
+                    AP_Trailer == 2
+                jf @rill_isdaking                  
+                if
+                    875C: not does_blip_exist AP_Icon
+                then
+                    0E2A: add_cleo_blip 35 position -2045.232 -2522.631 is_short 1 RGBA 255 255 255 255 store_to AP_Icon
+                end
+            end
+            if
+                075C: does_blip_exist $1730
+            then
+                0164: remove_blip $1730 // Disables original marker
+            end
+        end
+    end
+    
+//------------ Truck stop
+
+    :rill_isdaking
+    if
+        $CATALINA_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'TSDINER' access 1  // Truck Stop
+    end 
+
+//------------ Palomino Creek Bank
+
+    if
+        $MISSION_SMALL_TOWN_BANK_PASSED == 1
+    then
+        if or
+            83CA: not does_object_exist $2662
+            83CA: not does_object_exist $2663
+        then
+            0247: request_model 2946
+            038B: load_all_models_now     
+            if
+                83CA: not does_object_exist $2662 
+            then
+                029B: create_object_no_offset $2662 2946 2304.2571 -17.744 25.742
+                0550: freeze_object_position $2662 1
+                07F7: set_object_collision_damage_effect $2662 0
+            end
+            if
+                83CA: not does_object_exist $2663
+            then
+                029B: create_object_no_offset $2663 2946 2304.2571 -14.583 25.742
+                0550: freeze_object_position $2663 1
+                07F7: set_object_collision_damage_effect $2663 0
+            end
+            0249: mark_model_as_no_longer_needed 2946
+        end
+        0177: set_object_heading $2662 280.0
+        0177: set_object_heading $2663 280.0
+    end
+    
+//------------ Doherty Garage
+
+    if
+        $TOTAL_AVAILABLE_SAVE_PICKUPS >= 16
+    then
+        if and
+            $GARAGE_TOTAL_PASSED_MISSIONS >= 1
+            001E: is_int_var_greater_than_int_lvar $STEAL_TOTAL_PASSED_MISSIONS > Required_Doherty_Missions
+            875C: not does_blip_exist Garage_Icon
+        then
+            0E2A: add_cleo_blip 27 position -2056.619 178.625 is_short 1 RGBA 255 255 255 255 store_to Garage_Icon
+        end
+        if
+            DohertyEnex > 0
+        then
+            if
+                DohertyEnex == 1                
+            then
+                if
+                    $GARAGE_TOTAL_PASSED_MISSIONS >= 1                   
+                then
+                    07FB: switch_entry_exit 'E_DOHGR' access 1
+                end
+            else
+                if
+                    DohertyEnex == 2                
+                then
+                    07FB: switch_entry_exit 'E_DOHGR' access 1
+                end
+                if
+                    075C: does_blip_exist $1732
+                then
+                    0164: remove_blip $1732 // Disables original marker
+                end
+                if
+                    875C: not does_blip_exist Doherty_Icon
+                then
+                    0E2A: add_cleo_blip 35 position $SAVE_PICKUPS_X[15] $SAVE_PICKUPS_Y[15] is_short 1 RGBA 255 255 255 255 store_to Doherty_Icon
+                end
+            end
+        end               
+    end
+        
+//------------ Woozie's betting shop 
+  
+    if
+        $WUZIMU_TOTAL_PASSED_MISSIONS >= 5 
+    then
+        07FB: switch_entry_exit 'E_WUZIB' access 1 
+    end
+    
+//------------ Pleasure Domes 
+   
+    if
+        $SYNDICATE_TOTAL_PASSED_MISSIONS >= 7
+    then
+        07FB: switch_entry_exit 'PDOMES' access 1
+        07FB: switch_entry_exit 'PDOMES2' access 1
+    end
+  
+//------------ Toreno's Ranch Safehouse
+
+    if
+        $TORENO_TOTAL_PASSED_MISSIONS >= 2
+    then
+        if
+            Toreno_House > 0
+        then
+            09B4: set_closest_entry_exit_flag -684.079 939.561 radius 5.0 bitmask 16384 flag 1
+            if
+                Toreno_House > 1
+            then
+                if
+                    075C: does_blip_exist $1733
+                then
+                    0164: remove_blip $1733 // Disables original marker
+                end
+                if
+                    875C: not does_blip_exist Toreno_Icon
+                then
+                    0E2A: add_cleo_blip 35 position -684.079 939.561 is_short 1 RGBA 255 255 255 255 store_to Toreno_Icon
+                end
+            end
+        end 
+    end
+        
+//------------ Area 69  
+    
+    if       
+        $TORENO_TOTAL_PASSED_MISSIONS >= 8
+    then
+        if and
+            03CA: does_object_exist $OBJECT_M_A51_VENTCOVERB
+            8AAB: not does_file_exist "cleo\Urbanize\DE\ARA69.cs"
+        then
+            01BC: set_object_coordinates $OBJECT_M_A51_VENTCOVERB at 245.968 1862.843 16.5
+        end
+    end
+    
+//------------ Four Dragon's Casino
+
+    if
+        $TOTAL_AVAILABLE_SAVE_PICKUPS >= 18
+    then
+        07FB: switch_entry_exit 'E_FDCR1' access 1
+        if    
+            03CA: does_object_exist FDC_Door
+        then
+            07FB: switch_entry_exit 'E_FDC' access 1
+            09B4: set_closest_entry_exit_flag 2019.891 988.393 radius 5.0 bitmask 16384 flag 1
+        else
+            if
+                $CASINO_TOTAL_PASSED_MISSIONS >= 7 
+            then
+                07FB: switch_entry_exit 'E_FDC' access 1 
+            end
+        end
+    end
+
+//------------ Sindacco Plastic Factory  
+
+    if
+        $CASINO_TOTAL_PASSED_MISSIONS >= 2 
+    then
+        if
+            03CA: does_object_exist $2664 
+        then
+            01BC: set_object_coordinates $2664 at 1055.629 2087.67 0.299
+        end
+    end
+    
+//------------ Sindacco abattoir
+
+    if
+        $CASINO_TOTAL_PASSED_MISSIONS >= 5 
+    then
+        07FB: switch_entry_exit 'ABATOIR' access 1
+    end
+    
+//------------ Leone's room in Caligulas Palace
+    if
+        $CASINO_TOTAL_PASSED_MISSIONS >= 8 
+    then
+        07FB: switch_entry_exit 'E_CALIG' access 1 
+    end
+
+//------------ Planning Department
+
+    if
+        $HEIST_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'PAPER' access 1
+    end
+    
+//------------ Sherman Dam
+
+    if
+        $HEIST_TOTAL_PASSED_MISSIONS >= 3
+    then  
+        07FB: switch_entry_exit 'DAMIN' access 1
+        07FB: switch_entry_exit 'E_DAM1' access 1
+        07FB: switch_entry_exit 'E_DAM2' access 1
+    end
+
+//------------ Janitor's room in Four Dragons Casino
+
+    if
+        $HEIST_TOTAL_PASSED_MISSIONS >= 5
+    then  
+        07FB: switch_entry_exit 'E_JANIT' access 1
+        07FB: switch_entry_exit 'E_FDCR2' access 1 
+        07FB: switch_entry_exit 'E_FDCR3' access 1 
+    end  
+
+//------------ Close Leone's room
+
+    if
+        $HEIST_TOTAL_PASSED_MISSIONS >= 6
+    then
+        07FB: switch_entry_exit 'E_CALIG' access 0
+    end
+    
+//------------ Luxury Houses & additional entrances at Madd Dogg's mansion
+
+    if
+        MD_Mansion > 0
+    then
+        0AAA: 30@ = get_script_struct_named 'MUSIC2'    // Madd Dogg's Rhymes
+        0AAA: 31@ = get_script_struct_named 'MANSIO1'   // A home in the hills
+        if or
+            30@ > 0
+            31@ > 0
+        then
+            07FB: switch_entry_exit 'CHANGER' access 0   // Disable wardrobe in Madd Doggs mansion during these missions
+        else
+            07FB: switch_entry_exit 'CHANGER' access 1
+        end
+    end
+    
+    if
+        $MANSION_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'E_MDDG1' access MD_Mansion
+        07FB: switch_entry_exit 'E_MDDG2' access MD_Mansion
+        07FB: switch_entry_exit 'E_MDDG3' access MD_Mansion
+        07FB: switch_entry_exit 'E_MULV1' access LuxuryHouse
+        07FB: switch_entry_exit 'E_MULV2' access LuxuryHouse
+        07FB: switch_entry_exit 'E_MULV3' access LuxuryHouse
+        07FB: switch_entry_exit 'E_MULV4' access LuxuryHouse
+        07FB: switch_entry_exit 'E_MULV5' access LuxuryHouse
+        07FB: switch_entry_exit 'K_HORI' access LuxuryHouse
+    end
+    
+//------------ Blastin' Fools Records  
+
+    if
+        $MANSION_TOTAL_PASSED_MISSIONS >= 4 
+    then
+        07FB: switch_entry_exit 'E_STUDI' access 1
+        07FB: switch_entry_exit 'E_STUD2' access 1
+    end
+    
+//------------ B Dup's crack palace   
+
+    if
+        $GROVE_TOTAL_PASSED_MISSIONS >= 1 
+    then
+        07FB: switch_entry_exit 'E_BDUP1' access 1 
+    end
+    
+//------------ Big Smoke's Crack Factory (Los Flores)   
+
+    0AAA: 31@ = get_script_struct_named 'FINALEA'
+
+    if or
+        31@ > 0
+        $1354 == 1
+        $RIOT_TOTAL_PASSED_MISSIONS >= 3 
+    then
+        07FB: switch_entry_exit 'CARTER' access 1 
+    end
+
+//------------ After story completing
+
+    if
+        $RIOT_TOTAL_PASSED_MISSIONS >= 5
+    then
+        07FB: switch_entry_exit 'E_RYDER' access 1
+        07FB: switch_entry_exit 'E_OGLOC' access 1
+        07FB: switch_entry_exit 'E_SHAMA' access 1
+        07FB: switch_entry_exit 'E_SHALC' access 1
+        07FB: switch_entry_exit 'E_LCMB' access 1
+        07FB: switch_entry_exit 'E_CALIG' access 1
+    end
+
+//------------ Second Room in the LS strip club
+
+    if  
+        $MISSION_PIMPING_PASSED >= 1
+    then
+        07FB: switch_entry_exit 'E_BROT2' access 1
+    end
+
+//------------ Girlfriends
+
+    :CheckThisAlways
+    if
+        $391 == 100663296   //She is "at home"
+    then
+        if
+            GF_House > 0
+        then
+            07FB: switch_entry_exit 'E_GF1' access 0
+            07FB: switch_entry_exit 'E_GF2' access 0
+            07FB: switch_entry_exit 'E_GF3' access 0 
+            07FB: switch_entry_exit 'E_GF4' access 0
+            07FB: switch_entry_exit 'E_GF6' access 0
+            GF_House = 0
+        end
+    else
+            
+//------------ Denise's house
+
+        0652: 31@ = get_int_stat 252
+        if and
+            31@ >= 15
+            002C: $GIRL_PROGRESS[0] >= $GIRL_DESIRED_PROGRESS_TO_INVITE[0]  // (int)
+        then
+            if
+                88B7: not is_local_var_bit_set_const GF_House bit Denise
+            then
+                07FB: switch_entry_exit 'E_GF1' access 1 
+                08BD: set_local_var_bit_const GF_House bit Denise
+            end
+        else
+            if
+                08B7: is_local_var_bit_set_const GF_House bit Denise
+            then
+                07FB: switch_entry_exit 'E_GF1' access 0 
+                08C3: clear_local_var_bit_const GF_House bit Denise
+            end
+        end
+
+//------------ Katie's house  
+
+        0652: 31@ = get_int_stat 256
+        if and
+            31@ >= 15
+            002C: $GIRL_PROGRESS[4] >= $GIRL_DESIRED_PROGRESS_TO_INVITE[4]  // (int)
+        then
+            if
+                88B7: not is_local_var_bit_set_const GF_House bit Katie
+            then
+                07FB: switch_entry_exit 'E_GF2' access 1 
+                08BD: set_local_var_bit_const GF_House bit Katie
+            end
+        else
+            if
+                08B7: is_local_var_bit_set_const GF_House bit Katie
+            then
+                07FB: switch_entry_exit 'E_GF2' access 0 
+                08C3: clear_local_var_bit_const GF_House bit Katie
+            end
+        end
+
+//------------ Helena's house  
+
+        0652: 31@ = get_int_stat 254
+        if and
+            31@ >= 15
+            002C: $GIRL_PROGRESS[2] >= $GIRL_DESIRED_PROGRESS_TO_INVITE[2]  // (int)
+        then
+            if
+                88B7: not is_local_var_bit_set_const GF_House bit Helena
+            then
+                07FB: switch_entry_exit 'E_GF3' access 1 
+                08BD: set_local_var_bit_const GF_House bit Helena
+            end
+        else
+            if
+                08B7: is_local_var_bit_set_const GF_House bit Helena
+            then
+                07FB: switch_entry_exit 'E_GF3' access 0 
+                08C3: clear_local_var_bit_const GF_House bit Helena
+            end
+        end
+
+//------------ Michelle's house
+
+        0652: 31@ = get_int_stat 253
+        if and
+            31@ >= 15
+            002C: $GIRL_PROGRESS[1] >= $GIRL_DESIRED_PROGRESS_TO_INVITE[1]  // (int)
+        then
+            if
+                88B7: not is_local_var_bit_set_const GF_House bit Michelle
+            then
+                07FB: switch_entry_exit 'E_GF4' access 1 
+                08BD: set_local_var_bit_const GF_House bit Michelle
+            end
+        else
+            if
+                08B7: is_local_var_bit_set_const GF_House bit Michelle
+            then
+                07FB: switch_entry_exit 'E_GF4' access 0 
+                08C3: clear_local_var_bit_const GF_House bit Michelle
+            end
+        end   
+
+//------------ Millie's house  
+
+        0652: 31@ = get_int_stat 257
+        if and
+            31@ > 0
+            $PICKUP_KEYCARD_COLLECTED == 1
+        then
+            if
+                88B7: not is_local_var_bit_set_const GF_House bit Millie
+            then
+                07FB: switch_entry_exit 'E_GF6' access 1 
+                08BD: set_local_var_bit_const GF_House bit Millie
+            end
+        else
+            if
+                08B7: is_local_var_bit_set_const GF_House bit Millie
+            then
+                07FB: switch_entry_exit 'E_GF6' access 0 
+                08C3: clear_local_var_bit_const GF_House bit Millie
+            end
+        end
+    end
+    
+//------------ Four Dragon's Apartment Door
+
+    if
+        03CA: does_object_exist FDC_Door
+    then
+        if
+            8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR 256.783 -41.574 1002.023 radius 10.0    // Wardrobe
+        jf continue
+        if 
+            0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR 2213.888 -1078.172 1049.484 radius 30.0     // Apartment Room
+        then
+            if and
+                08B7: is_local_var_bit_set_const Gate bit 7
+                88B7: not is_local_var_bit_set_const Gate bit 8
+            jf continue
+            08AD: set_char_has_used_entry_exit $PLAYER_ACTOR to_enex_marker_at 2019.891 988.393 9.820 radius 5.0
+            08BD: set_local_var_bit_const Gate bit 8
+            continue
+        end
+        if or
+            0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR 2019.891 988.393 9.820 radius 60.0      // Four Dragon's outside area
+            0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR 1996.100 1016.527 1030.679 radius 30.0  // Wuzi's Room
+        then        
+            if
+                88B7: not is_local_var_bit_set_const Gate bit 7
+            jf continue
+            07FB: switch_entry_exit 'E_FDCA' access 1
+            0750: set_object_visible FDC_Door 1
+            08BD: set_local_var_bit_const Gate bit 7
+            continue
+        end
+    end
+    if
+        08B7: is_local_var_bit_set_const Gate bit 7
+    then
+        07FB: switch_entry_exit 'E_FDCA' access 0
+        0750: set_object_visible FDC_Door 0
+        08C3: clear_local_var_bit_const Gate bit 7
+        08C3: clear_local_var_bit_const Gate bit 8
+    end         
+    
+//------------ Area69 Gate 
+    
+    if
+        $TORENO_TOTAL_PASSED_MISSIONS >= 8     
+    then 
+        if
+            0583: is_player_in_info_zone $PLAYER_CHAR in_zone 'REST'
+        then
+            if and
+                03CA: does_object_exist A51_Gate_1
+                03CA: does_object_exist A51_Gate_2
+            then
+                if
+                    0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR 135.095 1941.32 20.101 radius 11.0
+                then
+                    30@ = 145.475
+                    31@ = 124.715
+                else
+                    30@ = 139.075
+                    31@ = 131.115
+                end
+                if and
+                    034E: slide_object A51_Gate_1 to 30@ 1941.32 20.101 speed 0.08 0.0 0.0 collision_check 0 
+                    034E: slide_object A51_Gate_2 to 31@ 1941.32 20.101 speed 0.08 0.0 0.0 collision_check 0
+                then
+                    if
+                        08B7: is_local_var_bit_set_const Gate bit 3
+                    then
+                        097A: report_mission_audio_event_at_position 135.095 1941.32 20.101 event 1101
+                        08C3: clear_local_var_bit_const Gate bit 3
+                    end
+                else
+                    if
+                        88B7: not is_local_var_bit_set_const Gate bit 3
+                    then
+                        097A: report_mission_audio_event_at_position 135.095 1941.32 20.101 event 1101
+                        08BD: set_local_var_bit_const Gate bit 3
+                    end
+                end 
+            end
+            if and
+                03CA: does_object_exist A51_Gate_3
+                03CA: does_object_exist A51_Gate_4
+            then 
+                if
+                    0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR 285.641 1821.39 18.428 radius 11.0
+                then
+                    30@ = 1811.81
+                    31@ = 1830.97
+                else
+                    30@ = 1817.41
+                    31@ = 1825.37
+                end
+                if and
+                    034E: slide_object A51_Gate_3 to 285.641 30@ 18.428 speed 0.0 0.08 0.0 collision_check 0 
+                    034E: slide_object A51_Gate_4 to 285.641 31@ 18.428 speed 0.0 0.08 0.0 collision_check 0
+                then
+                    if
+                        08B7: is_local_var_bit_set_const Gate bit 4
+                    then
+                        097A: report_mission_audio_event_at_position 285.641 1821.39 18.428 event 1101
+                        08C3: clear_local_var_bit_const Gate bit 4
+                    end
+                else
+                    if
+                        88B7: not is_local_var_bit_set_const Gate bit 4
+                    then
+                        097A: report_mission_audio_event_at_position 285.641 1821.39 18.428 event 1101
+                        08BD: set_local_var_bit_const Gate bit 4
+                    end
+                end 
+            end
+            if
+                8E1D: not is_on_mission
+            jf continue
+            if and
+                03CA: does_object_exist $OBJECT_M_A51_BLASTDOORR
+                03CA: does_object_exist $OBJECT_M_A51_BLASTDOORL
+            then
+                if
+                    00FE: locate_char_any_means_3d $PLAYER_ACTOR sphere 0 in_sphere 214.034 1874.667 13.140 radius 9.0 9.0 2.0           
+                then
+                    30@ = 219.941
+                    31@ = 207.842
+                else
+                    30@ = 215.941
+                    31@ = 211.842
+                end 
+                if and
+                    034E: slide_object $OBJECT_M_A51_BLASTDOORR to 30@ 1874.571 13.903 speed 0.03 0.0 0.0 collision_check 0
+                    034E: slide_object $OBJECT_M_A51_BLASTDOORL to 31@ 1874.571 13.903 speed 0.03 0.0 0.0 collision_check 0
+                then
+                    if
+                        08B7: is_local_var_bit_set_const Gate bit 5
+                    then
+                        097A: report_mission_audio_event_at_position 213.85 1874.68 14.12 event 1166
+                        08C3: clear_local_var_bit_const Gate bit 5
+                    end
+                else
+                    if
+                        88B7: not is_local_var_bit_set_const Gate bit 5
+                    then
+                        097A: report_mission_audio_event_at_position 213.85 1874.68 14.12 event 1165
+                        08BD: set_local_var_bit_const Gate bit 5
+                    end
+                end
+            end
+            if
+                03CA: does_object_exist $2670
+            then  
+                if
+                    01A6: is_char_in_area_on_foot_3d $PLAYER_ACTOR sphere 0 in_cube_cornerA 272.577 1887.670 17.3 cornerB 264.717 1880.248 0.0                
+                then
+                    034E: slide_object $2670 to 276.14 1884.06 15.924 speed 0.08 0.0 0.0 collision_check 0
+                else
+                    034E: slide_object $2670 to 268.664 1884.06 15.925 speed 0.08 0.0 0.0 collision_check 0
+                end
+            end
+            continue
+        end
+        
+//------------ Aircraft Carrier Door (SF)
+ 
+        if
+            0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR pos -1465.797 501.289 1.0 radius 80.0
+        then
+            if and
+                $MANSION_TOTAL_PASSED_MISSIONS >= 2                
+                03CA: does_object_exist $5290 
+            then
+                if
+                    0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR pos -1465.797 501.289 1.0 radius 24.0
+                then
+                    30@ = -1468.492
+                    31@ = 11.109
+                else
+                    30@ = -1465.797
+                    31@ = 1.145
+                end
+                if
+                    034E: slide_object $5290 to 30@ 501.289 31@ speed 0.014 0.0 0.05 collision_check 0
+                then
+                    if
+                        08B7: is_local_var_bit_set_const Gate bit 6
+                    then
+                        097A: report_mission_audio_event_at_position 30@ 501.289 31@ event 1166
+                        08C3: clear_local_var_bit_const Gate bit 6
+                    end
+                else
+                    if
+                        88B7: not is_local_var_bit_set_const Gate bit 6
+                    then
+                        097A: report_mission_audio_event_at_position 30@ 501.289 31@ event 1165
+                        08BD: set_local_var_bit_const Gate bit 6
+                    end
+                end
+            end
+            continue
+        end
+    end
+    
+//------------ Doherty Garage (SF)
+
+    if or
+        8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR pos -2052.625 150.468 29.937 radius 80.0
+        0E1D: is_on_mission
+    then
+        gosub @ResetGarageDoor
+    else
+        gosub @ChooseGarageDoor
+        if
+            $GARAGE_TOTAL_PASSED_MISSIONS >= 1
+        then            
+            0AAA: 31@ = get_script_struct_named 'TFEN'
+            if
+                31@ > 0
+            then
+                0ABA: terminate_all_custom_scripts_with_this_name "TFEN"
+            else
+                0AAA: 30@ = get_script_struct_named 'DohGrge'   // Doherty Garage by vladvo
+                if
+                    30@ > 0
+                then
+                    gosub @GarageSound
+                    wait 500
+                    continue
+                end
+                31@ = 7.0
+                if or
+                    DohertyEnex > 0
+                    DohertyWeapons > 0
+                    001E: is_int_var_greater_than_int_lvar $STEAL_TOTAL_PASSED_MISSIONS > Required_Doherty_Missions
+                then                                      
+            		if and
+            			0449: is_char_sitting_in_any_car $PLAYER_ACTOR
+            			001E: is_int_var_greater_than_int_lvar $STEAL_TOTAL_PASSED_MISSIONS > Required_Doherty_Missions
+            		then
+            		    31@ = 11.0
+            			03C0: 29@ = store_car_char_is_in_no_save $PLAYER_ACTOR
+            			if and
+            				8969: not is_big_vehicle 29@
+                			84A7: not is_char_in_any_boat $PLAYER_ACTOR
+                			84C8: not is_char_in_flying_vehicle $PLAYER_ACTOR
+                			89AE: not is_char_in_any_train $PLAYER_ACTOR
+                            8241: not is_player_in_remote_mode $PLAYER_CHAR
+                            8A32: not is_char_attached_to_any_car $PLAYER_ACTOR
+            			then
+                            if and
+                                03EE: can_player_start_mission $PLAYER_CHAR
+                                0103: locate_stopped_char_in_car_3d $PLAYER_ACTOR in_sphere -2052.625 157.199 28.551 radius 4.0 4.0 4.0 sphere 1
+            				then
+            					if
+            						8AAB: not does_file_exist "cleo/TuningA.cm"
+            					then
+            					    0ACD: print_string_now "~y~cleo/TuningA.cm~s~ ~r~not found.~s~" 3000
+            					else
+            						016A: do_fade 0 750
+            						wait 800
+                                               						
+            						30@ = 340.0
+            						if
+            						    DG_Backdoor == -11359
+            						then
+            						    0174: 28@ = get_car_heading 29@
+            						    if and
+            						        28@ > 90.0
+            						        28@ < 270.0
+            						    then
+            						        30@ = 180.0
+            						    end
+            						end    
+                                    0175: set_car_heading 29@ 30@                                    
+                                    if
+                                        30@ == 340.0
+                                    then
+                                        0361: close_garage 'HBGDSFS'
+                                        08C3: clear_local_var_bit_const Gate bit 1
+                                    end
+                                    088C: set_car_coordinates_no_offset 29@ at -2052.625 157.199 28.551
+            						02EB: restore_camera_jumpcut
+            						
+            						0A92: stream_custom_script "TuningA.cm"
+            						wait 2000
+            						016A: do_fade 1 750
+            						
+                                    repeat					
+                    				    wait 0
+                    				    if
+                                            89E7: not is_player_control_on $PLAYER_CHAR
+                                        gosub_if_false @ControlGarageDoors
+                                    until 8100: not locate_char_in_car_3d $PLAYER_ACTOR in_sphere -2052.625 155.199 28.851 radius 7.0 7.0 7.0 sphere 0
+                                                                                                         
+                    				0ABA: terminate_all_custom_scripts_with_this_name "TFEN"
+                    				continue
+            					end
+            				end
+                    	end
+                    end
+                    gosub @ControlGarageDoors
+                    continue
+                end
+            end   
+        end
+    end
+    
+    Gate = 0
+    wait 500
+    // why do the wait put here?
+    // to adapt with more radar icons mod           
+end
+
+
+:ControlGarageDoors
+if
+    DG_Backdoor == -11416
+then           
+    if
+        0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR pos -2039.083 178.795 28.843 radius 31@
+    jf @CloseGarage
+    jump @OpenGarage
+end              
+if or
+    0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR pos -2039.083 178.795 28.843 radius 31@
+    0EEA: locate_char_distance_to_coordinates $PLAYER_ACTOR pos -2052.625 150.468 28.843 radius 31@
+then
+    :OpenGarage
+    if
+        03B1: is_garage_closed 'HBGDSFS'
+    then
+        if or
+            88B7: not is_local_var_bit_set_const Gate bit 0
+            88B7: not is_local_var_bit_set_const Gate bit 1
+        then
+            0360: open_garage 'HBGDSFS'
+            097A: report_mission_audio_event_at_position -2052.625 150.468 29.937 1153
+            08BD: set_local_var_bit_const Gate bit 1
+            08BD: set_local_var_bit_const Gate bit 0
+        end
+    end
+else
+    :CloseGarage
+    if
+        80A4: not is_char_in_area_3d $PLAYER_ACTOR sphere 0 in_cube_cornerA -2057.279 150.688 25.546 cornerB -2038.957 182.581 36.546                
+    then
+        if
+            03B0: is_garage_open 'HBGDSFS'
+        then
+            if or
+                88B7: not is_local_var_bit_set_const Gate bit 0
+                08B7: is_local_var_bit_set_const Gate bit 1
+            then
+                0361: close_garage 'HBGDSFS'
+                08C3: clear_local_var_bit_const Gate bit 1
+                08BD: set_local_var_bit_const Gate bit 0
+            end
+        end
+    end
+end
+
+:GarageSound
+if and
+    83B0: not is_garage_open 'HBGDSFS'
+    83B1: not is_garage_closed 'HBGDSFS'
+then
+    if
+        88B7: not is_local_var_bit_set_const Gate bit 2
+    then
+        if
+            DG_Backdoor == -11359
+        then    
+            097A: report_mission_audio_event_at_position -2052.625 150.468 29.937 1153
+        end
+        08BD: set_local_var_bit_const Gate bit 2
+    end
+else
+    if
+        08B7: is_local_var_bit_set_const Gate bit 2
+    then
+        097A: report_mission_audio_event_at_position -2052.625 150.468 29.937 1154
+        08C3: clear_local_var_bit_const Gate bit 2
+    end
+end
+return
+
+
+:ChooseGarageDoor
+if  
+    DG_Backdoor > 0
+return_if_false
+0363: set_visibility_of_closest_object_of_type -2052.625 150.468 29.937 radius 6.0 model DG_Backdoor visibility 0
+088D: set_uses_collision_of_closest_object_of_type -2052.625 150.468 29.937 radius 6.0 with_model DG_Backdoor collision_detection 0
+DG_Backdoor *= -1
+return
+
+
+:ResetGarageDoor
+if  
+    DG_Backdoor < 0
+return_if_false
+if or
+    016B: fading
+    80A4: not is_char_in_area_3d $PLAYER_ACTOR sphere 0 in_cube_cornerA -2057.279 150.688 25.546 cornerB -2038.957 182.581 36.546
+return_if_false
+DG_Backdoor *= -1
+0363: set_visibility_of_closest_object_of_type -2052.625 150.468 29.937 radius 6.0 model DG_Backdoor visibility 1
+088D: set_uses_collision_of_closest_object_of_type -2052.625 150.468 29.937 radius 6.0 with_model DG_Backdoor collision_detection 1
+return
+
+
+:DohertyMissionMarker
+if
+    075C: does_blip_exist $MARKER_TRIADS_SF_GARAGE
+return_if_false
+0164: remove_blip $MARKER_TRIADS_SF_GARAGE
+31@ = 15
+if
+    $GARAGE_TOTAL_PASSED_MISSIONS >= 2
+then
+    008B: set_lvar_int_to_var_int 31@ = $ICON_TRIADS
+end
+if and
+    $CRASH_SF_TOTAL_PASSED_MISSIONS == 1
+    $SYNDICATE_TOTAL_PASSED_MISSIONS == 6
+then
+    008B: set_lvar_int_to_var_int 31@ = $ICON_CRASH
+end    
+Marker.CreateIconAndSphere($MARKER_TRIADS_SF_GARAGE, 31@, $X_SF_GARAGE, $Y_SF_GARAGE, $Z_SF_GARAGE)
+return
+
+
+:DohertySave
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 16
+return_if_false 
+if
+    075C: does_blip_exist $1732
+then
+    0164: remove_blip $1732 // Disables original marker
+end
+0570: add_short_range_sprite_blip_for_contact_point $1732 = create_asset_radar_marker_with_icon 35 at $SAVE_PICKUPS_X[15] $SAVE_PICKUPS_Y[15] $SAVE_PICKUPS_Z[15]
+018B: change_blip_display $1732 radar_mode 2
+
+:DohertySavePickup
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 16
+return_if_false    
+if
+    09D1: does_pickup_exist $SAVE_PICKUPS[15]
+then
+    0215: remove_pickup $SAVE_PICKUPS[15]
+end  
+Pickup.Create($SAVE_PICKUPS[15], 1277, 3, $SAVE_PICKUPS_X[15], $SAVE_PICKUPS_Y[15], $SAVE_PICKUPS_Z[15])
+return
+
+
+:AngelPineSave
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 14
+return_if_false
+if
+    075C: does_blip_exist $1730
+then
+    0164: remove_blip $1730
+end
+0570: add_short_range_sprite_blip_for_contact_point $1730 = create_asset_radar_marker_with_icon 35 at $SAVE_PICKUPS_X[13] $SAVE_PICKUPS_Y[13] $SAVE_PICKUPS_Z[13]
+018B: change_blip_display $1730 radar_mode 2
+
+:AngelPineSavePickup
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 14
+return_if_false
+if
+    09D1: does_pickup_exist $SAVE_PICKUPS[13]
+then
+    0215: remove_pickup $SAVE_PICKUPS[13]
+end
+Pickup.Create($SAVE_PICKUPS[13], 1277, 3, $SAVE_PICKUPS_X[13], $SAVE_PICKUPS_Y[13], $SAVE_PICKUPS_Z[13])
+return
+
+
+:TorenoSave
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 17
+return_if_false
+if
+    075C: does_blip_exist $1733
+then
+    0164: remove_blip $1733 // Disables original marker
+end
+0570: add_short_range_sprite_blip_for_contact_point $1733 = create_asset_radar_marker_with_icon 35 at $SAVE_PICKUPS_X[16] $SAVE_PICKUPS_Y[16] $SAVE_PICKUPS_Z[16]
+018B: change_blip_display $1733 radar_mode 2
+
+:TorenoSavePickup
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 17
+return_if_false  
+if
+    09D1: does_pickup_exist $SAVE_PICKUPS[16]
+then
+    0215: remove_pickup $SAVE_PICKUPS[16]
+end  
+Pickup.Create($SAVE_PICKUPS[16], 1277, 3, $SAVE_PICKUPS_X[16], $SAVE_PICKUPS_Y[16], $SAVE_PICKUPS_Z[16])
+return
+
+
+:FourDragonsSave
+if
+    $TOTAL_AVAILABLE_SAVE_PICKUPS >= 18
+return_if_false
+if
+    075C: does_blip_exist $582
+then
+    if or
+        $CASINO_TOTAL_PASSED_MISSIONS <= 2
+        $CASINO_TOTAL_PASSED_MISSIONS >= 9
+        $CASINO_TOTAL_PASSED_MISSIONS == 6
+    then    
+        0164: remove_blip $582
+        Marker.CreateIconAndSphere($582, $ICON_TRIADS_CASINO, $X_THE_FOUR_DRAGONS_CASINO, $Y_THE_FOUR_DRAGONS_CASINO, $Z_THE_FOUR_DRAGONS_CASINO)
+        08DC: set_blip_entry_exit $582 at 2026.603 1007.735 radius 20.0
+    end
+end  
+if
+    09D1: does_pickup_exist $SAVE_PICKUPS[17]
+then
+    0215: remove_pickup $SAVE_PICKUPS[17]
+end  
+Pickup.Create($SAVE_PICKUPS[17], 1277, 3, $SAVE_PICKUPS_X[17], $SAVE_PICKUPS_Y[17], $SAVE_PICKUPS_Z[17])
+return
+
+
+:WeaponPickupsSF
+if
+    09D1: does_pickup_exist $807
+then
+    0215: remove_pickup $807
+    032B: create_pickup_with_ammo $807 = create_weapon_pickup 358 type 15 ammo 60 at -2040.752 163.527 28.3359
+end
+if
+    09D1: does_pickup_exist $808
+then
+    0215: remove_pickup $808
+    032B: create_pickup_with_ammo $808 = create_weapon_pickup 352 type 15 ammo 120 at -2043.752 163.527 28.3359
+end
+if
+    09D1: does_pickup_exist $809
+then
+    0215: remove_pickup $809
+    032B: create_pickup_with_ammo $809 = create_weapon_pickup 349 type 15 ammo 120 at -2040.752 166.527 28.3359
+end
+if
+    09D1: does_pickup_exist $810
+then
+    0215: remove_pickup $810
+    032B: create_pickup_with_ammo $810 = create_weapon_pickup 342 type 15 ammo 20 at -2043.752 166.527 28.3359
+end
+return
+
+
+:WeaponPickupsLV
+if
+    09D1: does_pickup_exist $811
+then
+    0215: remove_pickup $811
+    032B: create_pickup_with_ammo $811 = create_weapon_pickup 356 type 15 ammo 60 at 2009.936 1024.212 1031.179
+end
+if
+    09D1: does_pickup_exist $812
+then
+    0215: remove_pickup $812
+    032B: create_pickup_with_ammo $812 = create_weapon_pickup 353 type 15 ammo 120 at 2012.936 1024.212 1031.179
+end
+if
+    09D1: does_pickup_exist $813
+then
+    0215: remove_pickup $813
+    032B: create_pickup_with_ammo $813 = create_weapon_pickup 351 type 15 ammo 120 at 2009.936 1027.212 1031.179
+end
+if
+    09D1: does_pickup_exist $814
+then
+    0215: remove_pickup $814
+    032B: create_pickup_with_ammo $814 = create_weapon_pickup 363 type 15 ammo 20 at 2012.936 1027.212 1031.379
+end
+return 
+
+
+:OnlyRawFeatures
+if
+    0AAB: does_file_exist "cleo\EHI_Enex_Tweaks.s"
+then
+    0A92: stream_custom_script "EHI_Enex_Tweaks.s"
+end
+0ED1: set_script_event_save_confirmation 1 label @ResetInteriors var_slot SaveSlot
+if
+    DohertyEnex > 0
+then
+    0A8D: 31@ = read_memory 0x96D325 size 2 virtual_protect 0    // Disables immobile garage camera in Doherty Garage
+    08BD: set_local_var_bit_const 31@ bit 13
+    0A8C: write_memory 0x96D325 size 2 value 31@ virtual_protect 0
+end
+Reset_Flag = 2
+
+:SetInteriors
+if
+    8AAB: not does_file_exist "cleo\RBRD.cs"    // Rusty Brown's Ring Donuts Overhaul mod
+then
+    07FB: switch_entry_exit 'FDDONUT' access 31@
+end
+07FB: switch_entry_exit 'BURHOUS' access 31@   // Colonel Fuhrbergers's
+07FB: switch_entry_exit 'MOTEL1' access 31@    // Jefferson Motel
+07FB: switch_entry_exit 'DAMIN' access 31@     // Sherman Dam
+07FB: switch_entry_exit 'CARTER' access 31@    // Big Smoke's Crack Factory
+
+07FB: switch_entry_exit 'AMMUN4' access 31@     // 2 Floor AmmuNation
+07FB: switch_entry_exit 'TSDINER' access 31@    // Truck Stop
+07FB: switch_entry_exit 'PAPER' access 31@      // Planning Department
+07FB: switch_entry_exit 'ABATOIR' access 31@    // Sindacco Abattoir
+
+07FB: switch_entry_exit 'E_SWEET' access 31@ 
+07FB: switch_entry_exit 'E_RYDER' access 31@ 
+07FB: switch_entry_exit 'E_OGLOC' access 31@ 
+07FB: switch_entry_exit 'E_BDUP' access 31@
+07FB: switch_entry_exit 'E_BDUP1' access 31@ 
+07FB: switch_entry_exit 'E_STUDI' access 31@    // Blastin' Fools Records, LS
+07FB: switch_entry_exit 'E_STUD2' access 31@ 
+07FB: switch_entry_exit 'E_WUZIB' access 31@
+07FB: switch_entry_exit 'E_FDC' access 31@ 
+07FB: switch_entry_exit 'E_JANIT' access 31@
+07FB: switch_entry_exit 'E_CALIG' access 31@
+07FB: switch_entry_exit 'E_BROT2' access 31@    // Second Room in Strip Club 
+
+07FB: switch_entry_exit 'E_GF1' access 31@ 
+07FB: switch_entry_exit 'E_GF2' access 31@ 
+07FB: switch_entry_exit 'E_GF3' access 31@ 
+07FB: switch_entry_exit 'E_GF4' access 31@ 
+07FB: switch_entry_exit 'E_GF6' access 31@   
+
+07FB: switch_entry_exit 'E_CAMPI' access 31@    // Angel Pine Trailer
+07FB: switch_entry_exit 'E_DOHGR' access 31@    // Doherty Garage, SF
+
+// Four Dragon's Roof, LV
+07FB: switch_entry_exit 'E_FDCR1' access 31@ 
+07FB: switch_entry_exit 'E_FDCR2' access 31@
+07FB: switch_entry_exit 'E_FDCR3' access 31@
+
+// Luxury houses, LS
+07FB: switch_entry_exit 'E_MULV1' access 31@
+07FB: switch_entry_exit 'E_MULV2' access 31@
+07FB: switch_entry_exit 'E_MULV3' access 31@
+07FB: switch_entry_exit 'E_MULV4' access 31@
+07FB: switch_entry_exit 'E_MULV5' access 31@
+07FB: switch_entry_exit 'K_HORI' access 31@
+
+// Madd Dogg's mansion, LS
+07FB: switch_entry_exit 'E_MDDG1' access 0
+07FB: switch_entry_exit 'E_MDDG2' access 0
+07FB: switch_entry_exit 'E_MDDG3' access 0
+
+:SpecialMissionInteriors
+// Shamal & Liberty City
+07FB: switch_entry_exit 'E_SHAMA' access 31@
+07FB: switch_entry_exit 'E_SHALC' access 31@
+07FB: switch_entry_exit 'E_LCMB' access 31@
+
+// Jefferson Motel Roof, LS
+07FB: switch_entry_exit 'MOTEL3' access 31@
+
+// Sherman Dam, Bone County
+07FB: switch_entry_exit 'E_DAM1' access 31@
+07FB: switch_entry_exit 'E_DAM2' access 31@
+
+if
+    31@ == 0
+then
+    return
+end
+
+// Main Loop for OnlyRawFeatures mode
+while true
+    wait 0
+    
+    if or
+        26@v == "RepairGTA"
+        26@v == "Mixsets"
+    then
+        0AD1: print_formatted_now "EHI Repatched:  RepairGTA and Mixsets required. %s is missing. Please install it before you continue." time 100 26@v
+    end
+    
+    if
+        Game_Saved == true
+    then
+        wait 0
+        Game_Saved = false
+        31@ = 1
+        jump @SetInteriors
+    end
+    
+    if or
+        8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR pos -2052.625 150.468 29.937 radius 80.0
+        0E1D: is_on_mission
+    then
+        gosub @ResetGarageDoor
+        Gate = 0
+    else
+        gosub @ChooseGarageDoor
+        gosub @GarageSound
+    end
+    
+    if
+        0E1D: is_on_mission
+    then
+        if
+            Reset_Flag <> 1
+        jf continue
+        Reset_Flag = 1
+        31@ = 0
+        gosub @SpecialMissionInteriors
+        31@ = 1
+        continue
+    end
+    if
+        Reset_Flag <> 2
+    then
+        Reset_Flag = 2
+        jump @SpecialMissionInteriors
+    end
+end
+
+
+
+:RestoreBeforeSave
+Game_Saved = true
+
+// Palomino Creek Bank doors
+if
+    $MISSION_SMALL_TOWN_BANK_PASSED == 1
+then
+    if and
+        03CA: does_object_exist $2662
+        03CA: does_object_exist $2663
+    then
+        0177: set_object_heading $2662 0.0
+        0177: set_object_heading $2663 180.0
+    end
+end
+
+// Area 69
+if
+    $TORENO_TOTAL_PASSED_MISSIONS >= 8
+then
+    if and
+        03CA: does_object_exist $OBJECT_M_A51_VENTCOVERB
+        8AAB: not does_file_exist "cleo\Urbanize\DE\ARA69.cs"
+    then
+        01BC: set_object_coordinates $OBJECT_M_A51_VENTCOVERB at 245.968 1862.843 19.49
+        0453: set_object_rotation $OBJECT_M_A51_VENTCOVERB XYZ_rotation 0.0 0.0 -140.998
+    end
+end
+
+// Sindacco Plastic Factory
+if
+    $CASINO_TOTAL_PASSED_MISSIONS >= 2 
+then
+    if
+        03CA: does_object_exist $2664
+    then
+        01BC: set_object_coordinates $2664 at 1055.629 2087.67 12.469
+    end
+end
+
+$X_ROYAL_CASINO = 2090.0
+$Y_ROYAL_CASINO = 1451.0
+$Z_ROYAL_CASINO = 9.8
+
+if
+    DohertyEnex > 0
+then
+    $Y_SF_GARAGE_3 = 148.8279
+    $Y_SF_GARAGE = 148.8279
+    gosub @DohertyMissionMarker
+    
+    if and
+        DohertyEnex > 1
+        8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR pos $SAVE_PICKUPS_X[15] $SAVE_PICKUPS_Y[15] $SAVE_PICKUPS_Z[15] radius 4.0
+    then
+        $SAVE_PICKUPS_X[15] = -2026.481
+        $SAVE_PICKUPS_Y[15] = 156.8028
+        $SAVE_PICKUPS_Z[15] = 28.5391
+        $SAVE_POINTS_X[15] = -2021.036
+        $SAVE_POINTS_Y[15] = 156.0674
+        $SAVE_POINTS_Z[15] = 27.6521
+        $SAVE_POINTS_ANGLE[15] = 272.5815
+        gosub @DohertySave
+    end
+end
+
+// Angel Pine Trailer
+if
+    AP_Trailer > 1
+then
+    if
+        8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR pos $SAVE_PICKUPS_X[13] $SAVE_PICKUPS_Y[13] $SAVE_PICKUPS_Z[13] radius 4.0
+    then
+        $SAVE_PICKUPS_X[13] = -2037.89
+        $SAVE_PICKUPS_Y[13] = -2526.96
+        $SAVE_PICKUPS_Z[13] = 30.13
+        $SAVE_POINTS_X[13] = -2039.78
+        $SAVE_POINTS_Y[13] = -2529.1
+        $SAVE_POINTS_Z[13] = 29.63
+        $SAVE_POINTS_ANGLE[13] = 21.23
+        gosub @AngelPineSave
+    end
+end
+
+if
+    Toreno_House > 0
+then    
+    // Toreno Safe House
+    if and
+        Toreno_House > 1
+        8EEA: not locate_char_distance_to_coordinates $PLAYER_ACTOR pos $SAVE_PICKUPS_X[16] $SAVE_PICKUPS_Y[16] $SAVE_PICKUPS_Z[16] radius 4.0
+    then          
+        $SAVE_PICKUPS_X[16] = -693.3776
+        $SAVE_PICKUPS_Y[16] = 957.824
+        $SAVE_PICKUPS_Z[16] = 11.7829
+        $SAVE_POINTS_X[16] = -700.3663
+        $SAVE_POINTS_Y[16] = 966.0852
+        $SAVE_POINTS_Z[16] = 11.3575
+        $SAVE_POINTS_ANGLE[16] = 90.0           
+        gosub @TorenoSave  
+    end
+        
+    // Toreno Ranch Weapons
+    if
+        $MANSION_TOTAL_PASSED_MISSIONS >= 2
+    then    
+        if
+            09D1: does_pickup_exist $2873
+        then
+            0215: remove_pickup $2873
+        end
+        Pickup.Create($2873, 359, 15, -686.0, 934.0, 13.5)
+        if
+            09D1: does_pickup_exist $2874
+        then
+            0215: remove_pickup $2874
+        end
+        Pickup.Create($2874, 360, 15, -690.0, 934.0, 13.5)
+        if
+            09D1: does_pickup_exist $2875
+        then
+            0215: remove_pickup $2875
+        end
+        Pickup.Create($2875, 362, 15, -690.0, 939.0, 13.5)
+        if
+            09D1: does_pickup_exist $2876
+        then
+            0215: remove_pickup $2876
+        end
+        Pickup.Create($2876, 361, 15, -686.0, 939.0, 13.5)
+    end
+end
+
+if
+    DohertyWeapons > 0
+then   
+    if
+        09D1: does_pickup_exist $807
+    then
+        0215: remove_pickup $807
+        032B: create_pickup_with_ammo $807 = create_weapon_pickup 358 type 15 ammo 60 at -2035.773 139.4337 28.3359
+    end
+    if
+        09D1: does_pickup_exist $808
+    then
+        0215: remove_pickup $808
+        032B: create_pickup_with_ammo $808 = create_weapon_pickup 352 type 15 ammo 120 at -2038.43 139.6281 28.3359
+    end
+    if
+        09D1: does_pickup_exist $809
+    then
+        0215: remove_pickup $809
+        032B: create_pickup_with_ammo $809 = create_weapon_pickup 349 type 15 ammo 120 at -2038.664 137.4694 28.3359
+    end
+    if
+        09D1: does_pickup_exist $810
+    then
+        0215: remove_pickup $810
+        032B: create_pickup_with_ammo $810 = create_weapon_pickup 342 type 15 ammo 20 at -2035.474 137.2511 28.3359
+    end
+end
+
+if
+    03CA: does_object_exist FDC_Door
+then
+    if
+        88B7: not is_local_var_bit_set_const Gate bit 8
+    then
+        $X_THE_FOUR_DRAGONS_CASINO = 1962.432
+        $Y_THE_FOUR_DRAGONS_CASINO = 974.675
+        $SAVE_PICKUPS_Z[17] = 10.3203
+        gosub @FourDragonsSave
+    end
+    
+    if
+        09D1: does_pickup_exist $811
+    then
+        0215: remove_pickup $811
+        032B: create_pickup_with_ammo $811 = create_weapon_pickup 356 type 15 ammo 60 at 2021.879 1001.467 10.3203
+    end
+    if
+        09D1: does_pickup_exist $812
+    then
+        0215: remove_pickup $812
+        032B: create_pickup_with_ammo $812 = create_weapon_pickup 353 type 15 ammo 120 at 2025.286 1001.496 10.3203
+    end
+    if
+        09D1: does_pickup_exist $813
+    then
+        0215: remove_pickup $813
+        032B: create_pickup_with_ammo $813 = create_weapon_pickup 351 type 15 ammo 120 at 2021.327 1013.349 10.3203
+    end
+    if
+        09D1: does_pickup_exist $814
+    then
+        0215: remove_pickup $814
+        032B: create_pickup_with_ammo $814 = create_weapon_pickup 363 type 15 ammo 20 at 2023.775 1013.527 10.5203
+    end
+end
+
+if
+    iAmmunEnex > 0
+then
+    0E28: write_struct_offset iAmmunEnex offset 0x18 size 4 value 13.55 // Revert old Z Coord
+end
+
+:ResetInteriors
+31@ = 0
+gosub @SetInteriors
+07FB: switch_entry_exit 'BURHOUS' access 1   // Colonel Fuhrbergers's
+07FB: switch_entry_exit 'MOTEL1' access 1    // Jefferson Motel
+07FB: switch_entry_exit 'DAMIN' access 1     // Sherman Dam
+07FB: switch_entry_exit 'CARTER' access 1    // Big Smoke's Crack Factory
+
+gosub @ResetGarageDoor
+
+Gate = 0
+Game_Saved = true
+return_script_event
+
+
+
+:ILoveMyGirlfriendJessica
+TIMERA = 0
+
+repeat
+    if
+        0@ == 0
+    then
+        0AD1: print_formatted_now "EHI Repatched:  CLEO+ 1.2.0 or newer required. Please download and install it in cleo folder." time 100
+    else
+        if
+            0@ == 1
+        then
+            0AD1: print_formatted_now "EHI Repatched:  You forgot to delete an old version of EHI. Find and uninstall it and try again." time 100
+        else
+            0AD1: print_formatted_now "EHI Repatched:  Failed to find the file 'EHI.ini'. Check the file path or file name." time 100
+        end
+    end
+    wait 0
+    if or
+        89E7: not is_player_control_on $PLAYER_CHAR
+        016B: fading
+    then
+        TIMERA = 0
+    end
+until TIMERA > 8000 
+
+0A93: terminate_this_custom_script
